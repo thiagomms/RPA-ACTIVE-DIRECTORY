@@ -1,0 +1,17 @@
+﻿[2026-06-15 15:00:52] [WARN] Modo DRY-RUN ativo: nenhuma alteraÃ§Ã£o serÃ¡ feita no AD.
+[2026-06-15 15:00:52] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-15 15:00:52] [INFO] CSV carregado: 2 registro(s).
+[2026-06-15 15:00:52] [INFO] Processando: joao.silva.teste (modelo: admin1)
+[2026-06-15 15:00:56] [INFO] UsuÃ¡rio modelo 'admin1': 3 grupo(s) elegÃ­vel(is) para cÃ³pia.
+[2026-06-15 15:00:56] [INFO] [DRY-RUN] Criaria usuÃ¡rio 'joao.silva.teste' na OU 'OU=ARGUS,OU=Argus,OU=_Usuarios,DC=lacerdapar,DC=intranet' com UPN 'joao.silva.teste@lacerdapar.intranet'.
+[2026-06-15 15:00:56] [INFO] [DRY-RUN] Adicionaria 'joao.silva.teste' ao grupo 'SG.ARGUS.ADMIN'.
+[2026-06-15 15:00:56] [INFO] [DRY-RUN] Adicionaria 'joao.silva.teste' ao grupo 'SG.ARGUS.SUPERVISOR.MOTORIZADO'.
+[2026-06-15 15:00:56] [INFO] [DRY-RUN] Adicionaria 'joao.silva.teste' ao grupo 'Todos_Exec'.
+[2026-06-15 15:00:56] [INFO] ---
+[2026-06-15 15:00:56] [INFO] Processando: maria.souza.teste (modelo: admin2)
+[2026-06-15 15:00:56] [INFO] UsuÃ¡rio modelo 'admin2': 2 grupo(s) elegÃ­vel(is) para cÃ³pia.
+[2026-06-15 15:00:56] [INFO] [DRY-RUN] Criaria usuÃ¡rio 'maria.souza.teste' na OU 'OU=ARGUS,OU=Argus,OU=_Usuarios,DC=lacerdapar,DC=intranet' com UPN 'maria.souza.teste@lacerdapar.intranet'.
+[2026-06-15 15:00:56] [INFO] [DRY-RUN] Adicionaria 'maria.souza.teste' ao grupo 'SG.ARGUS.ADMIN'.
+[2026-06-15 15:00:56] [INFO] [DRY-RUN] Adicionaria 'maria.souza.teste' ao grupo 'Todos_Exec'.
+[2026-06-15 15:00:56] [INFO] ---
+[2026-06-15 15:00:56] [INFO] DRY-RUN finalizada. Sucesso: 2 | Erros: 0

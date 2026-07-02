@@ -1,0 +1,49 @@
+﻿[2026-06-30 08:26:25] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-30 08:26:25] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-30 08:26:25] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-06-30 08:26:25] [INFO] CSV carregado: 1 registro(s).
+[2026-06-30 08:26:25] [INFO] Processando: nubia.nascimento (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-06-30 08:26:25] [INFO] Grupos previstos (1): SG.ARGUS.USER.POSTO.FIXO
+[2026-06-30 08:26:26] [SUCCESS] UsuÃ¡rio 'nubia.nascimento' criado com sucesso.
+[2026-06-30 08:26:26] [SUCCESS] Grupo 'SG.ARGUS.USER.POSTO.FIXO' atribuÃ­do a 'nubia.nascimento'.
+[2026-06-30 08:26:26] [INFO] ---
+[2026-06-30 08:26:26] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0
+[2026-06-30 08:30:46] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-30 08:30:46] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-30 08:30:46] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-06-30 08:30:46] [INFO] CSV carregado: 1 registro(s).
+[2026-06-30 08:30:46] [INFO] Processando: alan.martins (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-06-30 08:30:46] [INFO] Grupos previstos (1): SG.ARGUS.USER.POSTO.FIXO
+[2026-06-30 08:30:47] [SUCCESS] UsuÃ¡rio 'alan.martins' criado com sucesso.
+[2026-06-30 08:30:47] [SUCCESS] Grupo 'SG.ARGUS.USER.POSTO.FIXO' atribuÃ­do a 'alan.martins'.
+[2026-06-30 08:30:47] [INFO] ---
+[2026-06-30 08:30:47] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0
+[2026-06-30 08:31:35] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-30 08:31:35] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-30 08:31:35] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-06-30 08:31:35] [INFO] CSV carregado: 1 registro(s).
+[2026-06-30 08:31:35] [INFO] Processando: geovane.sousa (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-06-30 08:31:35] [INFO] Grupos previstos (1): SG.ARGUS.USER.POSTO.FIXO
+[2026-06-30 08:31:36] [SUCCESS] UsuÃ¡rio 'geovane.sousa' criado com sucesso.
+[2026-06-30 08:31:36] [SUCCESS] Grupo 'SG.ARGUS.USER.POSTO.FIXO' atribuÃ­do a 'geovane.sousa'.
+[2026-06-30 08:31:36] [INFO] ---
+[2026-06-30 08:31:36] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0
+[2026-06-30 08:38:03] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-30 08:38:03] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-30 08:38:03] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-06-30 08:38:03] [INFO] CSV carregado: 1 registro(s).
+[2026-06-30 08:38:03] [INFO] Processando: flávio.pereira (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-06-30 08:38:03] [INFO] Grupos previstos (1): SG.ARGUS.USER.POSTO.FIXO
+[2026-06-30 08:38:03] [SUCCESS] UsuÃ¡rio 'flávio.pereira' criado com sucesso.
+[2026-06-30 08:38:03] [SUCCESS] Grupo 'SG.ARGUS.USER.POSTO.FIXO' atribuÃ­do a 'flávio.pereira'.
+[2026-06-30 08:38:03] [INFO] ---
+[2026-06-30 08:38:03] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0
+[2026-06-30 15:36:07] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-30 15:36:07] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-30 15:36:07] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\temp-solicitacao-b3245a32-41db-4ee0-8efc-8729fe3b4751.csv
+[2026-06-30 15:36:07] [INFO] CSV carregado: 1 registro(s).
+[2026-06-30 15:36:07] [INFO] Processando: jalin.rabaro (grupos fixos: SG.ARGUS.CLIENTE)
+[2026-06-30 15:36:07] [INFO] Grupos previstos (1): SG.ARGUS.CLIENTE
+[2026-06-30 15:36:08] [ERROR] Erro ao processar 'jalin.rabaro': Acesso negado
+[2026-06-30 15:36:08] [INFO] ---
+[2026-06-30 15:36:08] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 0 | Erros: 1 | Falhas de grupo: 0

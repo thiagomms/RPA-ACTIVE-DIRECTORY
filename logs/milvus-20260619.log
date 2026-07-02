@@ -1,0 +1,15 @@
+﻿[2026-06-19 09:06:13] [ERROR] Token Milvus nÃ£o encontrado.
+Defina a variÃ¡vel de ambiente 'MILVUS_TOKEN' antes de executar:
+  [Environment]::SetEnvironmentVariable('MILVUS_TOKEN', 'SEU_TOKEN', 'User')
+[2026-06-19 09:43:58] [ERROR] Token Milvus nÃ£o encontrado.
+Defina a variÃ¡vel de ambiente 'MILVUS_TOKEN' antes de executar:
+  [Environment]::SetEnvironmentVariable('MILVUS_TOKEN', 'SEU_TOKEN', 'User')
+[2026-06-19 09:44:01] [ERROR] Token Milvus nÃ£o encontrado.
+Defina a variÃ¡vel de ambiente 'MILVUS_TOKEN' antes de executar:
+  [Environment]::SetEnvironmentVariable('MILVUS_TOKEN', 'SEU_TOKEN', 'User')
+[2026-06-19 09:44:09] [ERROR] Token Milvus nÃ£o encontrado.
+Defina a variÃ¡vel de ambiente 'MILVUS_TOKEN' antes de executar:
+  [Environment]::SetEnvironmentVariable('MILVUS_TOKEN', 'SEU_TOKEN', 'User')
+[2026-06-19 10:35:33] [ERROR] Token Milvus nÃ£o encontrado.
+Defina a variÃ¡vel de ambiente 'MILVUS_TOKEN' antes de executar:
+  [Environment]::SetEnvironmentVariable('MILVUS_TOKEN', 'SEU_TOKEN', 'User')

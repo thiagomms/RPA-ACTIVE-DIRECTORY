@@ -1,0 +1,30 @@
+﻿[2026-06-19 08:36:43] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-19 08:36:43] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-19 08:36:43] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-06-19 08:36:43] [INFO] CSV carregado: 1 registro(s).
+[2026-06-19 08:36:43] [INFO] Processando: apolo.mendes (grupos fixos: SG.ARGUS.SUPERVISOR.MOTORIZADO)
+[2026-06-19 08:36:43] [INFO] Grupos previstos (1): SG.ARGUS.SUPERVISOR.MOTORIZADO
+[2026-06-19 08:36:44] [SUCCESS] UsuÃ¡rio 'apolo.mendes' criado com sucesso.
+[2026-06-19 08:36:45] [SUCCESS] Grupo 'SG.ARGUS.SUPERVISOR.MOTORIZADO' atribuÃ­do a 'apolo.mendes'.
+[2026-06-19 08:36:45] [INFO] ---
+[2026-06-19 08:36:45] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0
+[2026-06-19 09:00:35] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-19 09:00:35] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-19 09:00:35] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-06-19 09:00:35] [INFO] CSV carregado: 1 registro(s).
+[2026-06-19 09:00:35] [INFO] Processando: apolo.isaura (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-06-19 09:00:35] [INFO] Grupos previstos (1): SG.ARGUS.USER.POSTO.FIXO
+[2026-06-19 09:00:35] [SUCCESS] UsuÃ¡rio 'apolo.isaura' criado com sucesso.
+[2026-06-19 09:00:36] [SUCCESS] Grupo 'SG.ARGUS.USER.POSTO.FIXO' atribuÃ­do a 'apolo.isaura'.
+[2026-06-19 09:00:36] [INFO] ---
+[2026-06-19 09:00:36] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0
+[2026-06-19 09:08:17] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-19 09:08:17] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-19 09:08:17] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-06-19 09:08:17] [INFO] CSV carregado: 1 registro(s).
+[2026-06-19 09:08:17] [INFO] Processando: apolo.mendes (grupos fixos: SG.ARGUS.ADMIN)
+[2026-06-19 09:08:17] [INFO] Grupos previstos (1): SG.ARGUS.ADMIN
+[2026-06-19 09:08:18] [SUCCESS] UsuÃ¡rio 'apolo.mendes' criado com sucesso.
+[2026-06-19 09:08:18] [SUCCESS] Grupo 'SG.ARGUS.ADMIN' atribuÃ­do a 'apolo.mendes'.
+[2026-06-19 09:08:18] [INFO] ---
+[2026-06-19 09:08:18] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0

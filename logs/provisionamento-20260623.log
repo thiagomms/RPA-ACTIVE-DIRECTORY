@@ -1,0 +1,20 @@
+﻿[2026-06-23 10:49:36] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-23 10:49:36] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-23 10:49:36] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-06-23 10:49:36] [INFO] CSV carregado: 1 registro(s).
+[2026-06-23 10:49:36] [INFO] Processando: herlon.evangelista (grupos fixos: SG.ARGUS.USER.CML)
+[2026-06-23 10:49:36] [INFO] Grupos previstos (1): SG.ARGUS.USER.CML
+[2026-06-23 10:49:37] [SUCCESS] UsuÃ¡rio 'herlon.evangelista' criado com sucesso.
+[2026-06-23 10:49:37] [SUCCESS] Grupo 'SG.ARGUS.USER.CML' atribuÃ­do a 'herlon.evangelista'.
+[2026-06-23 10:49:37] [INFO] ---
+[2026-06-23 10:49:37] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0
+[2026-06-23 10:59:35] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-23 10:59:36] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-23 10:59:36] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-06-23 10:59:36] [INFO] CSV carregado: 1 registro(s).
+[2026-06-23 10:59:36] [INFO] Processando: herlon.evangelista (grupos fixos: SG.ARGUS.USER.CML)
+[2026-06-23 10:59:36] [INFO] Grupos previstos (1): SG.ARGUS.USER.CML
+[2026-06-23 10:59:36] [SUCCESS] UsuÃ¡rio 'herlon.evangelista' criado com sucesso.
+[2026-06-23 10:59:36] [SUCCESS] Grupo 'SG.ARGUS.USER.CML' atribuÃ­do a 'herlon.evangelista'.
+[2026-06-23 10:59:36] [INFO] ---
+[2026-06-23 10:59:36] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0

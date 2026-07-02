@@ -1,0 +1,20 @@
+﻿[2026-06-25 08:19:15] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-25 08:19:15] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-25 08:19:15] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-06-25 08:19:15] [INFO] CSV carregado: 1 registro(s).
+[2026-06-25 08:19:15] [INFO] Processando: luis.vianna (grupos fixos: SG.ARGUS.USER.CMG.CLIENTE)
+[2026-06-25 08:19:16] [INFO] Grupos previstos (1): SG.ARGUS.USER.CMG.CLIENTE
+[2026-06-25 08:19:17] [SUCCESS] UsuÃ¡rio 'luis.vianna' criado com sucesso.
+[2026-06-25 08:19:17] [SUCCESS] Grupo 'SG.ARGUS.USER.CMG.CLIENTE' atribuÃ­do a 'luis.vianna'.
+[2026-06-25 08:19:17] [INFO] ---
+[2026-06-25 08:19:17] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0
+[2026-06-25 17:21:33] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-25 17:21:33] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-25 17:21:33] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-06-25 17:21:33] [INFO] CSV carregado: 1 registro(s).
+[2026-06-25 17:21:33] [INFO] Processando: lucas.batista (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-06-25 17:21:33] [INFO] Grupos previstos (1): SG.ARGUS.USER.POSTO.FIXO
+[2026-06-25 17:21:33] [SUCCESS] UsuÃ¡rio 'lucas.batista' criado com sucesso.
+[2026-06-25 17:21:34] [SUCCESS] Grupo 'SG.ARGUS.USER.POSTO.FIXO' atribuÃ­do a 'lucas.batista'.
+[2026-06-25 17:21:34] [INFO] ---
+[2026-06-25 17:21:34] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0

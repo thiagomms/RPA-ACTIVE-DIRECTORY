@@ -1,0 +1,117 @@
+﻿[2026-06-16 09:22:58] [WARN] Modo DRY-RUN ativo: nenhuma alteraÃ§Ã£o serÃ¡ feita no AD.
+[2026-06-16 09:22:58] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-16 09:22:58] [INFO] CSV carregado: 2 registro(s).
+[2026-06-16 09:22:58] [INFO] Processando: joao.silva.teste (modelo: admin1)
+[2026-06-16 09:22:59] [INFO] UsuÃ¡rio modelo 'admin1': 3 grupo(s) elegÃ­vel(is) para cÃ³pia.
+[2026-06-16 09:22:59] [INFO] [DRY-RUN] Criaria usuÃ¡rio 'joao.silva.teste' na OU 'OU=ARGUS,OU=Argus,OU=_Usuarios,DC=lacerdapar,DC=intranet' com UPN 'joao.silva.teste@lacerdapar.intranet'.
+[2026-06-16 09:22:59] [INFO] [DRY-RUN] Adicionaria 'joao.silva.teste' ao grupo 'SG.ARGUS.ADMIN'.
+[2026-06-16 09:22:59] [INFO] [DRY-RUN] Adicionaria 'joao.silva.teste' ao grupo 'SG.ARGUS.SUPERVISOR.MOTORIZADO'.
+[2026-06-16 09:22:59] [INFO] [DRY-RUN] Adicionaria 'joao.silva.teste' ao grupo 'Todos_Exec'.
+[2026-06-16 09:22:59] [INFO] ---
+[2026-06-16 09:22:59] [INFO] Processando: maria.souza.teste (modelo: admin2)
+[2026-06-16 09:22:59] [INFO] UsuÃ¡rio modelo 'admin2': 2 grupo(s) elegÃ­vel(is) para cÃ³pia.
+[2026-06-16 09:22:59] [INFO] [DRY-RUN] Criaria usuÃ¡rio 'maria.souza.teste' na OU 'OU=ARGUS,OU=Argus,OU=_Usuarios,DC=lacerdapar,DC=intranet' com UPN 'maria.souza.teste@lacerdapar.intranet'.
+[2026-06-16 09:22:59] [INFO] [DRY-RUN] Adicionaria 'maria.souza.teste' ao grupo 'SG.ARGUS.ADMIN'.
+[2026-06-16 09:22:59] [INFO] [DRY-RUN] Adicionaria 'maria.souza.teste' ao grupo 'Todos_Exec'.
+[2026-06-16 09:22:59] [INFO] ---
+[2026-06-16 09:22:59] [INFO] DRY-RUN finalizada. Sucesso: 2 | Erros: 0
+[2026-06-16 09:25:34] [WARN] Modo DRY-RUN ativo: nenhuma alteraÃ§Ã£o serÃ¡ feita no AD.
+[2026-06-16 09:25:34] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-16 09:25:34] [INFO] CSV carregado: 2 registro(s).
+[2026-06-16 09:25:34] [INFO] Processando: joao.silva.teste (modelo: admin1)
+[2026-06-16 09:25:35] [INFO] UsuÃ¡rio modelo 'admin1': 3 grupo(s) elegÃ­vel(is) para cÃ³pia.
+[2026-06-16 09:25:35] [INFO] [DRY-RUN] Criaria usuÃ¡rio 'joao.silva.teste' na OU 'OU=ARGUS,OU=Argus,OU=_Usuarios,DC=lacerdapar,DC=intranet' com UPN 'joao.silva.teste@lacerdapar.intranet'.
+[2026-06-16 09:25:35] [INFO] [DRY-RUN] Adicionaria 'joao.silva.teste' ao grupo 'SG.ARGUS.ADMIN'.
+[2026-06-16 09:25:35] [INFO] [DRY-RUN] Adicionaria 'joao.silva.teste' ao grupo 'SG.ARGUS.SUPERVISOR.MOTORIZADO'.
+[2026-06-16 09:25:35] [INFO] [DRY-RUN] Adicionaria 'joao.silva.teste' ao grupo 'Todos_Exec'.
+[2026-06-16 09:25:35] [INFO] ---
+[2026-06-16 09:25:35] [INFO] Processando: maria.souza.teste (modelo: admin2)
+[2026-06-16 09:25:35] [INFO] UsuÃ¡rio modelo 'admin2': 2 grupo(s) elegÃ­vel(is) para cÃ³pia.
+[2026-06-16 09:25:35] [INFO] [DRY-RUN] Criaria usuÃ¡rio 'maria.souza.teste' na OU 'OU=ARGUS,OU=Argus,OU=_Usuarios,DC=lacerdapar,DC=intranet' com UPN 'maria.souza.teste@lacerdapar.intranet'.
+[2026-06-16 09:25:35] [INFO] [DRY-RUN] Adicionaria 'maria.souza.teste' ao grupo 'SG.ARGUS.ADMIN'.
+[2026-06-16 09:25:35] [INFO] [DRY-RUN] Adicionaria 'maria.souza.teste' ao grupo 'Todos_Exec'.
+[2026-06-16 09:25:35] [INFO] ---
+[2026-06-16 09:25:35] [INFO] DRY-RUN finalizada. Sucesso: 2 | Erros: 0
+[2026-06-16 09:28:04] [WARN] Modo DRY-RUN ativo: nenhuma alteraÃ§Ã£o serÃ¡ feita no AD.
+[2026-06-16 09:28:04] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-16 09:28:04] [INFO] CSV carregado: 2 registro(s).
+[2026-06-16 09:28:04] [INFO] Processando: joao.silva.teste (modelo: admin1)
+[2026-06-16 09:28:04] [INFO] UsuÃ¡rio modelo 'admin1': 3 grupo(s) elegÃ­vel(is) para cÃ³pia.
+[2026-06-16 09:28:04] [INFO] [DRY-RUN] Criaria usuÃ¡rio 'joao.silva.teste' na OU 'OU=ARGUS,OU=Argus,OU=_Usuarios,DC=lacerdapar,DC=intranet' com UPN 'joao.silva.teste@lacerdapar.intranet'.
+[2026-06-16 09:28:04] [INFO] [DRY-RUN] Adicionaria 'joao.silva.teste' ao grupo 'SG.ARGUS.ADMIN'.
+[2026-06-16 09:28:04] [INFO] [DRY-RUN] Adicionaria 'joao.silva.teste' ao grupo 'SG.ARGUS.SUPERVISOR.MOTORIZADO'.
+[2026-06-16 09:28:04] [INFO] [DRY-RUN] Adicionaria 'joao.silva.teste' ao grupo 'Todos_Exec'.
+[2026-06-16 09:28:04] [INFO] ---
+[2026-06-16 09:28:04] [INFO] Processando: maria.souza.teste (modelo: admin2)
+[2026-06-16 09:28:05] [INFO] UsuÃ¡rio modelo 'admin2': 2 grupo(s) elegÃ­vel(is) para cÃ³pia.
+[2026-06-16 09:28:05] [INFO] [DRY-RUN] Criaria usuÃ¡rio 'maria.souza.teste' na OU 'OU=ARGUS,OU=Argus,OU=_Usuarios,DC=lacerdapar,DC=intranet' com UPN 'maria.souza.teste@lacerdapar.intranet'.
+[2026-06-16 09:28:05] [INFO] [DRY-RUN] Adicionaria 'maria.souza.teste' ao grupo 'SG.ARGUS.ADMIN'.
+[2026-06-16 09:28:05] [INFO] [DRY-RUN] Adicionaria 'maria.souza.teste' ao grupo 'Todos_Exec'.
+[2026-06-16 09:28:05] [INFO] ---
+[2026-06-16 09:28:05] [INFO] DRY-RUN finalizada. Sucesso: 2 | Erros: 0
+[2026-06-16 09:28:43] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-16 09:28:43] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-16 09:28:43] [INFO] CSV carregado: 2 registro(s).
+[2026-06-16 09:28:43] [INFO] Processando: joao.silva.teste (modelo: admin1)
+[2026-06-16 09:28:43] [INFO] UsuÃ¡rio modelo 'admin1': 3 grupo(s) elegÃ­vel(is) para cÃ³pia.
+[2026-06-16 09:28:43] [SUCCESS] UsuÃ¡rio 'joao.silva.teste' criado com sucesso.
+[2026-06-16 09:28:43] [SUCCESS] Grupo 'SG.ARGUS.ADMIN' atribuÃ­do a 'joao.silva.teste'.
+[2026-06-16 09:28:43] [SUCCESS] Grupo 'SG.ARGUS.SUPERVISOR.MOTORIZADO' atribuÃ­do a 'joao.silva.teste'.
+[2026-06-16 09:28:44] [ERROR] Falha ao adicionar 'joao.silva.teste' ao grupo 'Todos_Exec': Não é possível localizar um objeto com identidade: 'Todos_Exec' em: 'DC=lacerdapar,DC=intranet'.
+[2026-06-16 09:28:44] [INFO] ---
+[2026-06-16 09:28:44] [INFO] Processando: maria.souza.teste (modelo: admin2)
+[2026-06-16 09:28:44] [INFO] UsuÃ¡rio modelo 'admin2': 2 grupo(s) elegÃ­vel(is) para cÃ³pia.
+[2026-06-16 09:28:44] [SUCCESS] UsuÃ¡rio 'maria.souza.teste' criado com sucesso.
+[2026-06-16 09:28:44] [SUCCESS] Grupo 'SG.ARGUS.ADMIN' atribuÃ­do a 'maria.souza.teste'.
+[2026-06-16 09:28:44] [ERROR] Falha ao adicionar 'maria.souza.teste' ao grupo 'Todos_Exec': Não é possível localizar um objeto com identidade: 'Todos_Exec' em: 'DC=lacerdapar,DC=intranet'.
+[2026-06-16 09:28:44] [INFO] ---
+[2026-06-16 09:28:44] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 2 | Erros: 0
+[2026-06-16 10:04:14] [WARN] Modo DRY-RUN ativo: nenhuma alteraÃ§Ã£o serÃ¡ feita no AD.
+[2026-06-16 10:04:14] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-16 10:04:14] [ERROR] A propriedade 'Count' não foi encontrada neste objeto. Verifique se a propriedade existe.
+[2026-06-16 10:04:38] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-16 10:04:38] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-16 10:04:38] [ERROR] A propriedade 'Count' não foi encontrada neste objeto. Verifique se a propriedade existe.
+[2026-06-16 10:09:23] [WARN] Modo DRY-RUN ativo: nenhuma alteraÃ§Ã£o serÃ¡ feita no AD.
+[2026-06-16 10:09:23] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-16 10:09:23] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\exemplo-usuarios.csv
+[2026-06-16 10:09:23] [INFO] CSV carregado: 1 registro(s).
+[2026-06-16 10:09:23] [ERROR] Não é possível converter o argumento "count", com valor: ";", para "Split" para o tipo "System.Int32": "Não é possível converter o valor ";" para o tipo "System.Int32". Erro: "A cadeia de caracteres de entrada não estava em um formato correto.""
+[2026-06-16 10:09:28] [WARN] Modo DRY-RUN ativo: nenhuma alteraÃ§Ã£o serÃ¡ feita no AD.
+[2026-06-16 10:09:28] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-16 10:09:28] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\exemplo-usuarios.csv
+[2026-06-16 10:09:28] [INFO] CSV carregado: 1 registro(s).
+[2026-06-16 10:09:28] [ERROR] Não é possível converter o argumento "count", com valor: ";", para "Split" para o tipo "System.Int32": "Não é possível converter o valor ";" para o tipo "System.Int32". Erro: "A cadeia de caracteres de entrada não estava em um formato correto.""
+[2026-06-16 10:11:48] [WARN] Modo DRY-RUN ativo: nenhuma alteraÃ§Ã£o serÃ¡ feita no AD.
+[2026-06-16 10:11:51] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-16 10:11:51] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\exemplo-usuarios.csv
+[2026-06-16 10:11:51] [INFO] CSV carregado: 1 registro(s).
+[2026-06-16 10:11:51] [ERROR] A propriedade 'Count' não foi encontrada neste objeto. Verifique se a propriedade existe.
+[2026-06-16 10:13:40] [WARN] Modo DRY-RUN ativo: nenhuma alteraÃ§Ã£o serÃ¡ feita no AD.
+[2026-06-16 10:13:40] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-16 10:13:40] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\exemplo-usuarios.csv
+[2026-06-16 10:13:40] [INFO] CSV carregado: 1 registro(s).
+[2026-06-16 10:13:40] [INFO] Processando: marilene.evangelista (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-06-16 10:13:40] [INFO] Grupos previstos (1): SG.ARGUS.USER.POSTO.FIXO
+[2026-06-16 10:13:40] [INFO] [DRY-RUN] Criaria 'Marilene Pereira Evangelista' | login: marilene.evangelista | senha: ME@2024 | OU: OU=ARGUS,OU=Argus,OU=_Usuarios,DC=lacerdapar,DC=intranet | UPN: marilene.evangelista@lacerdapar.intranet
+[2026-06-16 10:13:40] [INFO] [DRY-RUN] Adicionaria 'marilene.evangelista' ao grupo 'SG.ARGUS.USER.POSTO.FIXO'.
+[2026-06-16 10:13:40] [INFO] ---
+[2026-06-16 10:13:40] [INFO] DRY-RUN finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0
+[2026-06-16 10:15:37] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-16 10:15:37] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-16 10:15:37] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\exemplo-usuarios.csv
+[2026-06-16 10:15:37] [INFO] CSV carregado: 1 registro(s).
+[2026-06-16 10:15:37] [INFO] Processando: marilene.evangelista (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-06-16 10:15:37] [INFO] Grupos previstos (1): SG.ARGUS.USER.POSTO.FIXO
+[2026-06-16 10:15:38] [SUCCESS] UsuÃ¡rio 'marilene.evangelista' criado com sucesso.
+[2026-06-16 10:15:38] [SUCCESS] Grupo 'SG.ARGUS.USER.POSTO.FIXO' atribuÃ­do a 'marilene.evangelista'.
+[2026-06-16 10:15:38] [INFO] ---
+[2026-06-16 10:15:38] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0
+[2026-06-16 15:58:02] [WARN] Modo DRY-RUN ativo: nenhuma alteraÃ§Ã£o serÃ¡ feita no AD.
+[2026-06-16 15:58:07] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-16 15:58:07] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\fila-provisionamento.csv
+[2026-06-16 15:58:07] [INFO] CSV carregado: 1 registro(s).
+[2026-06-16 15:58:08] [INFO] Processando: joão.batista (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-06-16 15:58:08] [ERROR] Erro ao processar 'joão.batista': UsuÃ¡rio 'joão.batista' jÃ¡ existe no Active Directory.
+[2026-06-16 15:58:08] [INFO] ---
+[2026-06-16 15:58:08] [INFO] DRY-RUN finalizada. Sucesso: 0 | Erros: 1 | Falhas de grupo: 0

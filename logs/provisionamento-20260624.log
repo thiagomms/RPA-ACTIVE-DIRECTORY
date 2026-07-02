@@ -1,0 +1,20 @@
+﻿[2026-06-24 08:26:51] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-24 08:26:51] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-24 08:26:51] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-06-24 08:26:51] [INFO] CSV carregado: 1 registro(s).
+[2026-06-24 08:26:51] [INFO] Processando: gilmar.leite (grupos fixos: SG.ARGUS.SUPERVISOR.MOTORIZADO)
+[2026-06-24 08:26:51] [INFO] Grupos previstos (1): SG.ARGUS.SUPERVISOR.MOTORIZADO
+[2026-06-24 08:26:52] [SUCCESS] UsuÃ¡rio 'gilmar.leite' criado com sucesso.
+[2026-06-24 08:26:53] [SUCCESS] Grupo 'SG.ARGUS.SUPERVISOR.MOTORIZADO' atribuÃ­do a 'gilmar.leite'.
+[2026-06-24 08:26:53] [INFO] ---
+[2026-06-24 08:26:53] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0
+[2026-06-24 09:07:43] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-24 09:07:43] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-24 09:07:43] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-06-24 09:07:43] [INFO] CSV carregado: 1 registro(s).
+[2026-06-24 09:07:43] [INFO] Processando: esther.silva (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-06-24 09:07:43] [INFO] Grupos previstos (1): SG.ARGUS.USER.POSTO.FIXO
+[2026-06-24 09:07:44] [SUCCESS] UsuÃ¡rio 'esther.silva' criado com sucesso.
+[2026-06-24 09:07:45] [SUCCESS] Grupo 'SG.ARGUS.USER.POSTO.FIXO' atribuÃ­do a 'esther.silva'.
+[2026-06-24 09:07:45] [INFO] ---
+[2026-06-24 09:07:45] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0

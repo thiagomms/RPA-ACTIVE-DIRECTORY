@@ -1,0 +1,46 @@
+﻿[2026-06-18 09:21:58] [WARN] Modo DRY-RUN ativo: nenhuma alteraÃ§Ã£o serÃ¡ feita no AD.
+[2026-06-18 09:22:00] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-18 09:22:00] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\fila-provisionamento.csv
+[2026-06-18 09:22:01] [INFO] CSV carregado: 1 registro(s).
+[2026-06-18 09:22:01] [INFO] Processando: isaura.test (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-06-18 09:22:01] [INFO] Grupos previstos (1): SG.ARGUS.USER.POSTO.FIXO
+[2026-06-18 09:22:01] [INFO] [DRY-RUN] Criaria 'Isaura Silva Test' | login: isaura.test | senha: IT@2024 | OU: OU=ARGUS,OU=Argus,OU=_Usuarios,DC=lacerdapar,DC=intranet | UPN: isaura.test@lacerdapar.intranet
+[2026-06-18 09:22:01] [INFO] [DRY-RUN] Adicionaria 'isaura.test' ao grupo 'SG.ARGUS.USER.POSTO.FIXO'.
+[2026-06-18 09:22:01] [INFO] ---
+[2026-06-18 09:22:01] [INFO] DRY-RUN finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0
+[2026-06-18 09:29:02] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-18 09:29:02] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-18 09:29:02] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\fila-provisionamento.csv
+[2026-06-18 09:29:02] [INFO] CSV carregado: 1 registro(s).
+[2026-06-18 09:29:02] [INFO] Processando: isaura.test (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-06-18 09:29:03] [INFO] Grupos previstos (1): SG.ARGUS.USER.POSTO.FIXO
+[2026-06-18 09:29:04] [ERROR] Erro ao processar 'isaura.test': Acesso negado
+[2026-06-18 09:29:04] [INFO] ---
+[2026-06-18 09:29:04] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 0 | Erros: 1 | Falhas de grupo: 0
+[2026-06-18 09:30:13] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-18 09:30:14] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-18 09:30:14] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\fila-provisionamento.csv
+[2026-06-18 09:30:14] [INFO] CSV carregado: 1 registro(s).
+[2026-06-18 09:30:15] [INFO] Processando: isaura.test (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-06-18 09:30:15] [INFO] Grupos previstos (1): SG.ARGUS.USER.POSTO.FIXO
+[2026-06-18 09:30:15] [SUCCESS] UsuÃ¡rio 'isaura.test' criado com sucesso.
+[2026-06-18 09:30:15] [SUCCESS] Grupo 'SG.ARGUS.USER.POSTO.FIXO' atribuÃ­do a 'isaura.test'.
+[2026-06-18 09:30:15] [INFO] ---
+[2026-06-18 09:30:15] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0
+[2026-06-18 17:50:02] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-18 17:50:02] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-18 17:50:02] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-06-18 17:50:02] [INFO] CSV carregado: 1 registro(s).
+[2026-06-18 17:50:02] [INFO] Processando: apolo.mateus (grupos fixos: SG.ARGUS.MOTORIZADO)
+[2026-06-18 17:50:02] [ERROR] Erro ao processar 'apolo.mateus': A propriedade 'OU' não foi encontrada neste objeto. Verifique se a propriedade existe.
+[2026-06-18 17:50:02] [INFO] ---
+[2026-06-18 17:50:02] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 0 | Erros: 1 | Falhas de grupo: 0
+[2026-06-18 17:52:15] [WARN] Modo REAL: usuÃ¡rios e grupos serÃ£o alterados no AD.
+[2026-06-18 17:52:15] [INFO] MÃ³dulo ActiveDirectory carregado com sucesso.
+[2026-06-18 17:52:15] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-06-18 17:52:15] [INFO] CSV carregado: 1 registro(s).
+[2026-06-18 17:52:15] [INFO] Processando: apolo.mendes (grupos fixos: SG.ARGUS.SUPERVISOR.MOTORIZADO)
+[2026-06-18 17:52:15] [INFO] Grupos previstos (1): SG.ARGUS.SUPERVISOR.MOTORIZADO
+[2026-06-18 17:52:15] [ERROR] Erro ao processar 'apolo.mendes': Acesso negado
+[2026-06-18 17:52:15] [INFO] ---
+[2026-06-18 17:52:15] [INFO] EXECUÃ‡ÃƒO REAL finalizada. Sucesso: 0 | Erros: 1 | Falhas de grupo: 0
