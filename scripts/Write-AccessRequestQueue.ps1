@@ -1,9 +1,9 @@
-# Funções da fila de solicitações (pasta compartilhada G:).
+# Funcoes da fila de solicitacoes (pasta compartilhada G:).
 
 function Test-IsRunningAsAdministrator {
     <#
     .SYNOPSIS
-        Verifica se o PowerShell atual está executando com privilégios de Administrador do Windows.
+        Verifica se o PowerShell atual esta executando com privilegios de Administrador do Windows.
     #>
     $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
     $principal = New-Object Security.Principal.WindowsPrincipal($identity)
@@ -13,7 +13,7 @@ function Test-IsRunningAsAdministrator {
 function Resolve-AccessRequestQueueRootPath {
     <#
     .SYNOPSIS
-        Resolve caminho da fila; se G: não existir (sessão Admin), usa UNC ou variável de ambiente.
+        Resolve caminho da fila; se G: nao existir (sessao Admin), usa UNC ou variavel de ambiente.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -25,26 +25,52 @@ function Resolve-AccessRequestQueueRootPath {
 
     $root = $ConfiguredRoot.Trim()
     if ([string]::IsNullOrWhiteSpace($root)) {
-        throw 'QueueRoot não configurado.'
+        throw 'QueueRoot nao configurado.'
     }
 
     if ($root -notmatch '^[a-zA-Z]:\\' -and $root -notmatch '^\\\\') {
         if ([string]::IsNullOrWhiteSpace($ProjectRoot)) {
-            throw 'ProjectRoot obrigatório para caminho relativo da fila.'
+            throw 'ProjectRoot obrigatorio para caminho relativo da fila.'
         }
         return [System.IO.Path]::GetFullPath((Join-Path $ProjectRoot $root))
     }
 
     if ($root -match '^([a-zA-Z]):') {
-        $driveRoot = '{0}:\' -f $Matches[1]
+        $driveLetter = $Matches[1]
+        $driveRoot = '{0}:\' -f $driveLetter
+
         if (-not (Test-Path -LiteralPath $driveRoot)) {
             $unc = $ConfiguredUnc.Trim()
-            if ($unc -and (Test-Path -LiteralPath $unc)) {
-                return $unc.TrimEnd('\')
-            }
+            $shareRoot = $null
+            if ($unc) {
+                $auditScript = Join-Path $PSScriptRoot 'Write-AccessAuditLog.ps1'
+                if ((Get-Command Get-UncShareRootFromPath -ErrorAction SilentlyContinue) -eq $null) {
+                    if (Test-Path -LiteralPath $auditScript) {
+                        . $auditScript
+                    }
+                }
 
-            throw @"
-A unidade '$($Matches[1]):' nao esta mapeada nesta sessao.
+                if (Get-Command Get-UncShareRootFromPath -ErrorAction SilentlyContinue) {
+                    $shareRoot = Get-UncShareRootFromPath -UncPath $unc
+                }
+
+                if ($shareRoot -and (Get-Command Connect-NetworkDriveIfNeeded -ErrorAction SilentlyContinue)) {
+                    $null = Connect-NetworkDriveIfNeeded -DriveLetter $driveLetter -ShareUncRoot $shareRoot
+                }
+            }
+        }
+
+        if (Test-Path -LiteralPath $driveRoot) {
+            return [System.IO.Path]::GetFullPath($root)
+        }
+
+        $unc = $ConfiguredUnc.Trim()
+        if ($unc -and (Test-Path -LiteralPath $unc)) {
+            return $unc.TrimEnd('\')
+        }
+
+        throw @"
+A unidade '$($driveLetter):' nao esta mapeada nesta sessao.
 Isso e comum ao abrir como Administrador.
 
 Opcoes:
@@ -52,7 +78,6 @@ Opcoes:
   2) Defina a variavel RPA_AD_QUEUE_ROOT com o caminho UNC
   3) Mapeie G: nesta sessao antes de abrir o programa
 "@
-        }
     }
 
     return [System.IO.Path]::GetFullPath($root)
@@ -73,12 +98,12 @@ function Get-AccessRequestQueueConfig {
 
     $configPath = Join-Path $ProjectRoot 'config\Solicitacoes.psd1'
     if (-not (Test-Path -LiteralPath $configPath)) {
-        throw "Arquivo de configuração não encontrado: $configPath"
+        throw "Arquivo de configuracao nao encontrado: $configPath"
     }
 
     $cfg = Import-PowerShellDataFile -Path $configPath
 
-    # Variável de ambiente (mesmo caminho em todas as máquinas, sem editar arquivo)
+    # Variavel de ambiente (mesmo caminho em todas as maquinas, sem editar arquivo)
     if ($env:RPA_AD_QUEUE_ROOT -and -not [string]::IsNullOrWhiteSpace($env:RPA_AD_QUEUE_ROOT)) {
         $root = $env:RPA_AD_QUEUE_ROOT.Trim()
         $configuredUnc = ''
@@ -89,7 +114,7 @@ function Get-AccessRequestQueueConfig {
     }
 
     if ([string]::IsNullOrWhiteSpace($root)) {
-        throw 'QueueRoot não configurado (config\Solicitacoes.psd1 ou variável RPA_AD_QUEUE_ROOT).'
+        throw 'QueueRoot nao configurado (config\Solicitacoes.psd1 ou variavel RPA_AD_QUEUE_ROOT).'
     }
 
     $root = Resolve-AccessRequestQueueRootPath -ConfiguredRoot $root -ConfiguredUnc $configuredUnc -ProjectRoot $ProjectRoot
@@ -126,7 +151,7 @@ function Get-AccessRequestQueueConfig {
 function Test-AccessRequestQueuePathIsShared {
     <#
     .SYNOPSIS
-        Indica se a fila aponta para rede/compartilhamento (G:, UNC) e não pasta local do usuário.
+        Indica se a fila aponta para rede/compartilhamento (G:, UNC) e nao pasta local do usuario.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -150,7 +175,7 @@ function Test-AccessRequestQueuePathIsShared {
 function Test-AccessRequestQueueConnection {
     <#
     .SYNOPSIS
-        Testa se a pasta da fila existe e se o usuário atual consegue gravar em pendentes.
+        Testa se a pasta da fila existe e se o usuario atual consegue gravar em pendentes.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -161,8 +186,8 @@ function Test-AccessRequestQueueConnection {
     $ok = $true
 
     if (-not $QueueConfig.IsSharedPath) {
-        $messages += 'AVISO: A fila está em pasta LOCAL deste PC. Outras máquinas NÃO verão os pedidos.'
-        $messages += 'Configure G:\ ou variável RPA_AD_QUEUE_ROOT para pasta compartilhada.'
+        $messages += 'AVISO: A fila esta em pasta LOCAL deste PC. Outras maquinas NAO verao os pedidos.'
+        $messages += 'Configure G:\ ou variavel RPA_AD_QUEUE_ROOT para pasta compartilhada.'
     }
 
     try {
@@ -172,7 +197,7 @@ function Test-AccessRequestQueueConnection {
         return [pscustomobject]@{
             Ok       = $false
             IsShared = $QueueConfig.IsSharedPath
-            Message  = (@($messages) + "Não foi possível criar/acessar a fila: $($_.Exception.Message)") -join "`n"
+            Message  = (@($messages) + "Nao foi possivel criar/acessar a fila: $($_.Exception.Message)") -join "`n"
         }
     }
 
@@ -180,11 +205,11 @@ function Test-AccessRequestQueueConnection {
     try {
         'ok' | Set-Content -LiteralPath $testFile -Encoding UTF8 -Force
         Remove-Item -LiteralPath $testFile -Force
-        $messages += "Conexão OK: $($QueueConfig.PendentePath)"
+        $messages += "Conexao OK: $($QueueConfig.PendentePath)"
     }
     catch {
         $ok = $false
-        $messages += "Sem permissão de gravação em: $($QueueConfig.PendentePath)"
+        $messages += "Sem permissao de gravacao em: $($QueueConfig.PendentePath)"
         $messages += $_.Exception.Message
     }
 
@@ -198,7 +223,7 @@ function Test-AccessRequestQueueConnection {
 function Initialize-AccessRequestQueueFolders {
     <#
     .SYNOPSIS
-        Garante que a pasta da fila e subpastas existem; mensagem clara se faltar permissão na rede.
+        Garante que a pasta da fila e subpastas existem; mensagem clara se faltar permissao na rede.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -255,7 +280,7 @@ Detalhe: $($_.Exception.Message)
             throw @"
 Sem permissao para criar: $path
 
-Peça à TI executar (uma vez) na pasta de rede:
+Peca a TI executar (uma vez) na pasta de rede:
   .\New-FilaSolicitacoesPastas.ps1
 
 Detalhe: $($_.Exception.Message)
@@ -276,7 +301,7 @@ Detalhe: $($_.Exception.Message)
 function Write-AccessRequestQueueLog {
     <#
     .SYNOPSIS
-        Grava linha de log da fila de solicitações (arquivo diário na pasta G:).
+        Grava linha de log da fila de solicitacoes (arquivo diario na pasta G:).
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -308,7 +333,7 @@ function Write-AccessRequestQueueLog {
 function New-AccessRequestRecord {
     <#
     .SYNOPSIS
-        Monta objeto de solicitação para gravar na fila pendente.
+        Monta objeto de solicitacao para gravar na fila pendente.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -343,13 +368,11 @@ function New-AccessRequestRecord {
 function New-AccessRequestHistoryExcelRow {
     <#
     .SYNOPSIS
-        Monta objeto de linha para o Excel de historico a partir da solicitacao.
+        Monta objeto de linha para o CSV de historico a partir da solicitacao.
     #>
     param(
         [Parameter(Mandatory = $true)]
-        $Request,
-
-        [string]$JsonFilePath = ''
+        $Request
     )
 
     return [ordered]@{
@@ -365,8 +388,46 @@ function New-AccessRequestHistoryExcelRow {
         Observacao      = [string]$Request.Observacao
         AvisoDuplicata  = [string]$Request.AvisoDuplicata
         Status          = if ($Request.Status) { [string]$Request.Status } else { 'Pendente' }
-        ArquivoJson     = $JsonFilePath
+        # Coluna mantida para compatibilidade com Power BI / CSV existente (sem arquivo JSON).
+        ArquivoJson     = ''
     }
+}
+
+function Merge-AccessRequestObservacaoWithDetalhes {
+    <#
+    .SYNOPSIS
+        Anexa detalhes extras da operacao na coluna Observacao do CSV (sem gerar JSON).
+    #>
+    param(
+        [string]$Observacao,
+        [hashtable]$Detalhes = @{}
+    )
+
+    if (-not $Detalhes -or $Detalhes.Count -eq 0) {
+        return $Observacao
+    }
+
+    $partes = foreach ($item in $Detalhes.GetEnumerator()) {
+        $valor = $item.Value
+        if ($null -eq $valor) { continue }
+        if ($valor -is [System.Collections.IEnumerable] -and $valor -isnot [string]) {
+            $valorTexto = (($valor | ForEach-Object { [string]$_ }) -join ', ')
+        }
+        else {
+            $valorTexto = [string]$valor
+        }
+        if ([string]::IsNullOrWhiteSpace($valorTexto)) { continue }
+        '{0}={1}' -f $item.Key, $valorTexto
+    }
+
+    $detalhesTexto = ($partes | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }) -join ' | '
+    if ([string]::IsNullOrWhiteSpace($detalhesTexto)) {
+        return $Observacao
+    }
+    if ([string]::IsNullOrWhiteSpace($Observacao)) {
+        return $detalhesTexto
+    }
+    return '{0} | {1}' -f $Observacao, $detalhesTexto
 }
 
 function Format-AccessRequestHistoryCsvField {
@@ -483,9 +544,7 @@ function Add-AccessRequestToHistoryExcel {
         $QueueConfig,
 
         [Parameter(Mandatory = $true)]
-        $Request,
-
-        [string]$JsonFilePath = ''
+        $Request
     )
 
     if (-not $QueueConfig.HistoricoCsvPath) {
@@ -496,14 +555,170 @@ function Add-AccessRequestToHistoryExcel {
         New-Item -ItemType Directory -Path $QueueConfig.HistoricoPath -Force -ErrorAction Stop | Out-Null
     }
 
-    $row = New-AccessRequestHistoryExcelRow -Request $Request -JsonFilePath $JsonFilePath
+    $row = New-AccessRequestHistoryExcelRow -Request $Request
     return Add-AccessRequestHistoryRowViaCsv -CsvPath $QueueConfig.HistoricoCsvPath -Row $row
+}
+
+function Update-AccessRequestHistoryStatus {
+    <#
+    .SYNOPSIS
+        Atualiza Status no CSV de historico do Operacional (ex.: Pendente -> Processado).
+        Localiza por Protocolo e/ou por Login em pedidos de exclusao pendentes.
+    #>
+    param(
+        [Parameter(Mandatory = $true)]
+        $QueueConfig,
+
+        [string]$Protocolo = '',
+        [string]$Login = '',
+        [string]$NovoStatus = 'Processado',
+        [string]$ObservacaoExtra = '',
+        [switch]$SomenteExclusao
+    )
+
+    if (-not $QueueConfig.HistoricoCsvPath) {
+        throw 'HistoricoCsvPath nao configurado.'
+    }
+
+    $csvPath = [string]$QueueConfig.HistoricoCsvPath
+    if (-not (Test-Path -LiteralPath $csvPath)) {
+        return [pscustomobject]@{ Updated = 0; CsvPath = $csvPath }
+    }
+
+    $protocoloNorm = if ($Protocolo) { $Protocolo.Trim() } else { '' }
+    $loginNorm = if ($Login) { $Login.Trim().ToLowerInvariant() } else { '' }
+    if ([string]::IsNullOrWhiteSpace($protocoloNorm) -and [string]::IsNullOrWhiteSpace($loginNorm)) {
+        throw 'Informe Protocolo e/ou Login para atualizar o historico CSV.'
+    }
+
+    $utf8Bom = New-Object System.Text.UTF8Encoding $true
+    $maxRetries = 6
+    $lastError = $null
+    $updatedCount = 0
+
+    for ($attempt = 1; $attempt -le $maxRetries; $attempt++) {
+        try {
+            $rows = @(Import-Csv -LiteralPath $csvPath -Delimiter ';' -Encoding UTF8)
+            $updatedCount = 0
+
+            foreach ($row in $rows) {
+                $statusAtual = [string]$row.Status
+                if ($statusAtual -notin @('Pendente', 'pendente')) { continue }
+
+                $tipo = [string]$row.TipoSolicitacao
+                if ($SomenteExclusao -and ($tipo -notmatch 'exclus')) { continue }
+
+                $matchProtocolo = $protocoloNorm -and ([string]$row.Protocolo -eq $protocoloNorm)
+                $matchLogin = $loginNorm -and ([string]$row.Login).Trim().ToLowerInvariant() -eq $loginNorm
+
+                if (-not ($matchProtocolo -or $matchLogin)) { continue }
+
+                $row.Status = $NovoStatus
+                if (-not [string]::IsNullOrWhiteSpace($ObservacaoExtra)) {
+                    $obs = [string]$row.Observacao
+                    if ([string]::IsNullOrWhiteSpace($obs)) {
+                        $row.Observacao = $ObservacaoExtra
+                    }
+                    else {
+                        $row.Observacao = '{0} | {1}' -f $obs, $ObservacaoExtra
+                    }
+                }
+                $updatedCount++
+            }
+
+            if ($updatedCount -eq 0) {
+                return [pscustomobject]@{ Updated = 0; CsvPath = $csvPath }
+            }
+
+            $headerLine = Format-AccessRequestHistoryCsvLine -Header
+            $dataLines = foreach ($row in $rows) {
+                Format-AccessRequestHistoryCsvLine -Row $row
+            }
+            $content = ($headerLine + "`r`n" + (($dataLines) -join "`r`n") + "`r`n")
+            [System.IO.File]::WriteAllText($csvPath, $content, $utf8Bom)
+
+            return [pscustomobject]@{ Updated = $updatedCount; CsvPath = $csvPath }
+        }
+        catch {
+            $lastError = $_
+            if ($attempt -lt $maxRetries) {
+                Start-Sleep -Milliseconds (400 * $attempt)
+            }
+        }
+    }
+
+    throw "Nao foi possivel atualizar o CSV de historico (arquivo aberto no Excel?): $($lastError.Exception.Message)"
+}
+
+function Complete-PendingExclusionRequests {
+    <#
+    .SYNOPSIS
+        Apos exclusao no AD: arquiva JSONs pendentes do login e marca historico CSV como Processado.
+    #>
+    param(
+        [Parameter(Mandatory = $true)]
+        $QueueConfig,
+
+        [Parameter(Mandatory = $true)]
+        [string]$Login,
+
+        [string]$Protocolo = '',
+        [string]$Observacao = '',
+        [string]$SourceFilePath = ''
+    )
+
+    $loginNorm = $Login.Trim()
+    $arquivados = @()
+
+    if ($SourceFilePath -and (Test-Path -LiteralPath $SourceFilePath)) {
+        $dest = Move-AccessRequestFile -QueueConfig $QueueConfig `
+            -SourceFilePath $SourceFilePath `
+            -Destino 'Processada' `
+            -Resultado 'Sucesso' `
+            -Observacao $Observacao
+        $arquivados += $dest
+    }
+    elseif (Test-Path -LiteralPath $QueueConfig.PendentePath) {
+        foreach ($file in Get-ChildItem -LiteralPath $QueueConfig.PendentePath -Filter '*.json' -File) {
+            try {
+                $raw = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+                $tipo = [string]$raw.TipoSolicitacao
+                $loginJson = [string]$raw.Login
+                if ($tipo -notmatch 'exclus') { continue }
+                if ($loginJson.Trim().ToLowerInvariant() -ne $loginNorm.ToLowerInvariant()) { continue }
+
+                $dest = Move-AccessRequestFile -QueueConfig $QueueConfig `
+                    -SourceFilePath $file.FullName `
+                    -Destino 'Processada' `
+                    -Resultado 'Sucesso' `
+                    -Observacao $Observacao
+                $arquivados += $dest
+            }
+            catch {
+                # Ignora JSON invalido e segue com os demais.
+            }
+        }
+    }
+
+    $hist = Update-AccessRequestHistoryStatus -QueueConfig $QueueConfig `
+        -Protocolo $Protocolo `
+        -Login $loginNorm `
+        -NovoStatus 'Processado' `
+        -ObservacaoExtra $Observacao `
+        -SomenteExclusao
+
+    return [pscustomobject]@{
+        Login           = $loginNorm
+        ArquivosJson    = @($arquivados)
+        LinhasHistorico = [int]$hist.Updated
+        HistoricoCsv    = [string]$hist.CsvPath
+    }
 }
 
 function Register-PortalOperationInHistoryExcel {
     <#
     .SYNOPSIS
-        Grava operacao feita no Portal TI no Excel de historico (sem passar pela fila pendentes).
+        Grava operacao do Portal TI como nova linha no CSV unico de historico (G:\...\solicitacoes-historico.csv).
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -519,7 +734,8 @@ function Register-PortalOperationInHistoryExcel {
         [string]$Observacao = '',
         [string]$AvisoDuplicata = '',
         [string]$Status = 'Processado',
-        [string]$ReferenciaArquivo = ''
+        [string]$ReferenciaArquivo = '',
+        [hashtable]$Detalhes = @{}
     )
 
     try {
@@ -534,9 +750,14 @@ function Register-PortalOperationInHistoryExcel {
             -AvisoDuplicata $AvisoDuplicata
         $request.Status = $Status
 
-        Add-AccessRequestToHistoryExcel -QueueConfig $queueConfig -Request $request -JsonFilePath $ReferenciaArquivo | Out-Null
+        if ($ReferenciaArquivo -and -not $Detalhes.ContainsKey('ArquivoReferenciaLocal')) {
+            $Detalhes['ArquivoReferenciaLocal'] = $ReferenciaArquivo
+        }
+
+        $request.Observacao = Merge-AccessRequestObservacaoWithDetalhes -Observacao $Observacao -Detalhes $Detalhes
+        Add-AccessRequestToHistoryExcel -QueueConfig $queueConfig -Request $request | Out-Null
         Write-AccessRequestQueueLog -QueueConfig $queueConfig -Level 'INFO' `
-            -RequestId $request.Id -Message "Portal TI: $TipoSolicitacao registrado no historico CSV"
+            -RequestId $request.Id -Message "Portal TI: $TipoSolicitacao registrado no historico CSV ($($queueConfig.HistoricoCsvPath))"
         return $true
     }
     catch {
@@ -553,7 +774,7 @@ function Register-PortalOperationInHistoryExcel {
 function Save-AccessRequestToQueue {
     <#
     .SYNOPSIS
-        Salva solicitação como JSON na pasta pendentes da unidade G:.
+        Salva solicitacao como JSON na pasta pendentes da unidade G:.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -571,7 +792,7 @@ function Save-AccessRequestToQueue {
     ($Request | ConvertTo-Json -Depth 6) | Set-Content -Path $target -Encoding UTF8
 
     try {
-        Add-AccessRequestToHistoryExcel -QueueConfig $QueueConfig -Request $Request -JsonFilePath $target | Out-Null
+        Add-AccessRequestToHistoryExcel -QueueConfig $QueueConfig -Request $Request | Out-Null
         Write-AccessRequestQueueLog -QueueConfig $QueueConfig -Level 'INFO' `
             -RequestId $Request.Id -Message "Historico CSV atualizado: $($QueueConfig.HistoricoCsvPath)"
     }
@@ -586,7 +807,7 @@ function Save-AccessRequestToQueue {
 function Get-PendingAccessRequests {
     <#
     .SYNOPSIS
-        Lista solicitações pendentes (JSON) ordenadas por data.
+        Lista solicitacoes pendentes (JSON) ordenadas por data.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -608,7 +829,7 @@ function Get-PendingAccessRequests {
             }
         }
         catch {
-            Write-Verbose "Ignorando arquivo inválido: $($file.FullName)"
+            Write-Verbose "Ignorando arquivo invalido: $($file.FullName)"
         }
     }
 
@@ -618,7 +839,7 @@ function Get-PendingAccessRequests {
 function Move-AccessRequestFile {
     <#
     .SYNOPSIS
-        Move solicitação da pasta pendentes para processadas ou rejeitadas.
+        Move solicitacao da pasta pendentes para processadas ou rejeitadas.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -639,7 +860,7 @@ function Move-AccessRequestFile {
     Initialize-AccessRequestQueueFolders -QueueConfig $QueueConfig
 
     if (-not (Test-Path -LiteralPath $SourceFilePath)) {
-        throw "Arquivo de solicitação não encontrado: $SourceFilePath"
+        throw "Arquivo de solicitacao nao encontrado: $SourceFilePath"
     }
 
     $destFolder = if ($Destino -eq 'Processada') { $QueueConfig.ProcessadaPath } else { $QueueConfig.RejeitadaPath }
@@ -659,7 +880,7 @@ function Move-AccessRequestFile {
 function Export-AccessRequestProvisioningCsv {
     <#
     .SYNOPSIS
-        Gera CSV temporário para New-ADUsersFromCsv.ps1 a partir da solicitação aprovada.
+        Gera CSV temporario para New-ADUsersFromCsv.ps1 a partir da solicitacao aprovada.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -694,6 +915,11 @@ function Export-AccessRequestProvisioningCsv {
         SenhaTemporaria = $Senha
     }
 
+    $outputDir = Split-Path -Parent $OutputPath
+    if ($outputDir -and -not (Test-Path -LiteralPath $outputDir)) {
+        New-Item -ItemType Directory -Path $outputDir -Force | Out-Null
+    }
+
     $row | Export-Csv -Path $OutputPath -NoTypeInformation -Encoding UTF8
     return $OutputPath
 }
@@ -701,7 +927,7 @@ function Export-AccessRequestProvisioningCsv {
 function Invoke-ApprovedAccessRequest {
     <#
     .SYNOPSIS
-        Executa no AD a solicitação aprovada (criar usuário, trocar senha ou alterar grupo).
+        Executa no AD a solicitacao aprovada (criar usuario, trocar senha ou alterar grupo).
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -749,24 +975,38 @@ function Invoke-ApprovedAccessRequest {
                 throw "Provisionamento sem erro de script, mas '$SamAccountName' NAO foi encontrado no AD. Verifique permissao na OU."
             }
 
-            return "Usuario '$SamAccountName' criado com sucesso."
+            return (Format-AccessOperationResult -Status 'Sucesso' -Nome $Request.NomeCompleto `
+                    -Login $SamAccountName -Senha $Senha -SamAccountName $SamAccountName `
+                    -Permissoes @($Grupo))
         }
         '^(Trocar|TROCAR)' {
             if ([string]::IsNullOrWhiteSpace($Senha)) {
                 throw 'Informe a nova senha para trocar.'
             }
             Set-ADUserAccountPassword -SamAccountName $SamAccountName -NewPassword $Senha -UnlockAccount $true
-            return "Senha do usuário '$SamAccountName' alterada com sucesso."
+            return (Format-AccessOperationResult -Status 'Sucesso' -Login $SamAccountName `
+                    -Senha $Senha -SamAccountName $SamAccountName)
         }
         '^(Alterar|ALTERAR)' {
             if ([string]::IsNullOrWhiteSpace($Grupo)) {
-                throw 'Informe o grupo para alterar permissão.'
+                throw 'Informe o grupo para alterar permissao.'
             }
             Add-ADUserToSecurityGroup -SamAccountName $SamAccountName -GroupName $Grupo
-            return "Usuário '$SamAccountName' adicionado ao grupo '$Grupo'."
+            return (Format-AccessOperationResult -Status 'Sucesso' -Login $SamAccountName `
+                    -SamAccountName $SamAccountName)
+        }
+        'exclus' {
+            # Exclusao permanente no AD (painel TI / SUPORTE).
+            $check = Test-ADSamAccountNameExists -SamAccountName $SamAccountName
+            if (-not $check.Exists) {
+                throw "Login '$SamAccountName' nao encontrado no AD (ja pode ter sido excluido)."
+            }
+            Remove-ADUserAccountByLogin -SamAccountName $SamAccountName
+            return (Format-AccessOperationResult -Status 'Sucesso' -Login $SamAccountName `
+                    -Nome $Request.NomeCompleto -SamAccountName $SamAccountName)
         }
         default {
-            throw "Tipo de solicitação não suportado: $tipo"
+            throw "Tipo de solicitacao nao suportado: $tipo"
         }
     }
 }

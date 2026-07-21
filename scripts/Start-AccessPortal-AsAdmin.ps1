@@ -1,62 +1,101 @@
 <#
 .SYNOPSIS
-    Abre o Portal de Acessos com PowerShell elevado (Administrador / UAC).
+    Abre o Portal de Acessos com autenticacao de dominio (sem UAC local).
 
 .DESCRIPTION
-    Criação de usuário no AD exige conta com permissão no domínio.
-    Este script relança a si mesmo com "Executar como administrador" se necessário.
+    O RH usa o portal na sessao Windows normal. As operacoes no AD usam a conta
+    configurada em config\PortalAdmin.psd1 (ex.: thiagosantosadm) — o RH nao digita senha.
+    Mensagens e erros vao para a pasta de logs compartilhada (portal-sessao / portal-erros).
 
 .EXAMPLE
     .\Start-AccessPortal-AsAdmin.ps1
 #>
 
 [CmdletBinding()]
-param(
-    [switch]$SkipElevation
-)
-
-function Test-IsAdministrator {
-    <#
-    .SYNOPSIS
-        Verifica se a sessão atual está elevada (UAC Administrador).
-    #>
-    $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
-    $principal = New-Object Security.Principal.WindowsPrincipal($identity)
-    return $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-}
+param()
 
 $scriptDir = $PSScriptRoot
+$projectRoot = Split-Path -Parent $scriptDir
 $portalScript = Join-Path $scriptDir 'Show-AccessManagementPortal.ps1'
-$milvusScript = Join-Path $scriptDir 'Watch-MilvusTickets.ps1'
+
+. (Join-Path $scriptDir 'Write-AccessAuditLog.ps1')
+. (Join-Path $scriptDir 'PortalAuth.ps1')
+
+function Show-PortalStartupError {
+    <#
+    .SYNOPSIS
+        Exibe erro de inicializacao em caixa de dialogo (console fica oculto).
+    #>
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$Message,
+        [string]$LogFolder = ''
+    )
+
+    $detail = if ($LogFolder) {
+        "`n`nLogs em:`n$LogFolder"
+    }
+    else {
+        ''
+    }
+
+    try {
+        Add-Type -AssemblyName System.Windows.Forms
+        [System.Windows.Forms.MessageBox]::Show(
+            "$Message$detail",
+            'Portal de Acessos - Erro',
+            'OK',
+            'Error'
+        ) | Out-Null
+    }
+    catch {
+        # Fallback se WinForms nao estiver disponivel.
+    }
+}
 
 if (-not (Test-Path -LiteralPath $portalScript)) {
-    Write-Error "Portal não encontrado: $portalScript"
+    $msg = "Portal nao encontrado: $portalScript"
+    Write-PortalSessionLog -ProjectRoot $projectRoot -Level 'ERROR' -Message $msg
+    Show-PortalStartupError -Message $msg
     exit 1
 }
 
-if (-not $SkipElevation -and -not (Test-IsAdministrator)) {
-    Write-Host 'Elevando para Administrador (UAC)...' -ForegroundColor Yellow
-    Write-Host 'Confirme a janela de Controle de Conta de Usuário.' -ForegroundColor Yellow
-
-    $args = @(
-        '-NoProfile'
-        '-ExecutionPolicy', 'Bypass'
-        '-File', ('"{0}"' -f $MyInvocation.MyCommand.Path)
-        '-SkipElevation'
-    )
-
-    Start-Process -FilePath 'powershell.exe' -Verb RunAs -ArgumentList $args
-    exit 0
+$logFolder = $null
+try {
+    $logFolder = Get-SharedLogFolderPath -ProjectRoot $projectRoot
+    if (-not (Test-Path -LiteralPath $logFolder)) {
+        New-Item -ItemType Directory -Path $logFolder -Force | Out-Null
+        Write-PortalSessionLog -ProjectRoot $projectRoot -Level 'INFO' `
+            -Message "Pasta de logs criada: $logFolder"
+    }
+    else {
+        Write-PortalSessionLog -ProjectRoot $projectRoot -Level 'INFO' `
+            -Message "Logs compartilhados: $logFolder"
+    }
+}
+catch {
+    $fallbackLog = Join-Path $projectRoot 'logs'
+    if (-not (Test-Path -LiteralPath $fallbackLog)) {
+        New-Item -ItemType Directory -Path $fallbackLog -Force | Out-Null
+    }
+    $logFolder = $fallbackLog
+    Write-PortalSessionLog -ProjectRoot $projectRoot -Level 'WARN' `
+        -Message "Nao foi possivel acessar pasta de logs compartilhada; usando local: $fallbackLog. Detalhe: $($_.Exception.Message)"
 }
 
-Write-Host '=== Portal de Acessos ARGUS / AD (modo Administrador) ===' -ForegroundColor Green
-Write-Host ''
-Write-Host 'Requisitos no AD (além do UAC):'
-Write-Host '  - Criar usuário na OU conforme permissão (_Usuarios\Argus\<pasta>)'
-Write-Host '  - Adicionar usuário aos grupos SG.ARGUS.*'
-Write-Host '  - Historico CSV em G:\BRASILIA\SUPORTE\RPA-AD\historico\'
-Write-Host ''
-Write-Host 'Se ainda aparecer "Acesso negado", solicite delegação de OU/grupos ao time de AD.'
-Write-Host ''
+Write-PortalSessionLog -ProjectRoot $projectRoot -Level 'INFO' `
+    -Message '=== Portal de Acessos ARGUS / AD - inicializando ==='
+Write-PortalSessionLog -ProjectRoot $projectRoot -Level 'INFO' `
+    -Message 'Autenticacao: conta de dominio em config\PortalAdmin.psd1 (RH nao informa senha).'
+Write-PortalSessionLog -ProjectRoot $projectRoot -Level 'INFO' `
+    -Message ("Sessao Windows atual: {0}@{1}" -f $env:USERNAME, $env:COMPUTERNAME)
 
-& $portalScript
+try {
+    & $portalScript
+}
+catch {
+    Write-PortalSessionLog -ProjectRoot $projectRoot -Level 'ERROR' `
+        -Message "Falha ao abrir o portal: $($_.Exception.Message)"
+    Show-PortalStartupError -Message $_.Exception.Message -LogFolder $logFolder
+    exit 1
+}

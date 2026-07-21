@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Testa acesso à fila compartilhada de solicitações (rode na máquina do RH e na da TI).
+    Testa acesso a fila compartilhada de solicitacoes (rode na maquina do RH e na da TI).
 
 .EXAMPLE
     .\Test-FilaSolicitacoes.ps1
@@ -34,12 +34,12 @@ try {
     if ($test.Ok) {
         Write-Host $test.Message -ForegroundColor Green
         Write-Host ''
-        Write-Host 'OK — esta maquina pode usar Solicitar-Acesso / Aprovar-Solicitacoes.' -ForegroundColor Green
+        Write-Host 'OK - esta maquina pode usar Solicitar-Acesso / Aprovar-Solicitacoes.' -ForegroundColor Green
     }
     else {
         Write-Host $test.Message -ForegroundColor Red
         Write-Host ''
-        Write-Host 'FALHA — verifique se G: esta mapeado, pasta existe e voce tem permissao de gravacao.' -ForegroundColor Red
+        Write-Host 'FALHA - verifique se G: esta mapeado, pasta existe e voce tem permissao de gravacao.' -ForegroundColor Red
         exit 1
     }
 

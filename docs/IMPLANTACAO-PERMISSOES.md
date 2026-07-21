@@ -48,10 +48,6 @@ Para não depender de conta pessoal de admin:
 | Grupos `SG.ARGUS.*` | Gravação em **Membro de** |
 | (opcional) | Redefinir senha em usuários existentes |
 
-3. Agendar **Tarefa do Windows**:
-   - Executar: `Watch-MilvusTickets.ps1`
-   - Executar com: `svc.rpa.ad`
-   - Executar com privilégios mais altos: **Sim**
 
 ---
 
@@ -89,13 +85,7 @@ Se (1) for `True` e ainda der **Acesso negado** → falta **delegação no AD** 
 ## Resumo
 
 ```text
-RH / Milvus → Portal ou Watch-MilvusTickets
-                    ↓
-         PowerShell ELEVADO (UAC Admin)
-                    ↓
-         Conta com permissão na OU ARGUS + grupos SG.ARGUS.*
-                    ↓
-              Active Directory
+
 ```
 
 Para o seu caso (`apolo.mendes` + `SG.ARGUS.SUPERVISOR.MOTORIZADO`):

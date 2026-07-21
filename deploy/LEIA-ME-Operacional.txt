@@ -1,0 +1,46 @@
+================================================================================
+  PORTAL ARGUS / AD - OPERACIONAL (dados unificados)
+================================================================================
+
+COMO ABRIR
+----------
+  Duplo clique em:  Portal ARGUS - BSB.lnk
+
+
+DADOS UNICOS (VM + portal + painel)
+-----------------------------------
+  Historico CSV:
+    G:\BRASILIA\OPERACIONAL\ARGUS\historico\solicitacoes-historico.csv
+
+  Fila:
+    G:\BRASILIA\OPERACIONAL\ARGUS\solicitacoes\
+
+  Logs:
+    G:\BRASILIA\OPERACIONAL\ARGUS\logs\
+
+
+PERMISSOES (TI) - grupo SG.FS.BRASILIA.OPERACIONAL
+--------------------------------------------------
+  | Pasta                                         | Permissao          |
+  |-----------------------------------------------|--------------------|
+  | G:\BRASILIA\OPERACIONAL\ARGUS                 | Leitura + Execucao |
+  | G:\BRASILIA\OPERACIONAL\ARGUS\logs            | Gravacao           |
+  | G:\BRASILIA\OPERACIONAL\ARGUS\historico       | Gravacao           |
+  | G:\BRASILIA\OPERACIONAL\ARGUS\solicitacoes    | Gravacao           |
+
+
+PAINEL / EXCEL
+--------------
+  Abrir: G:\BRASILIA\OPERACIONAL\ARGUS\historico\solicitacoes-historico.csv
+
+
+REPUBLICAR (TI)
+---------------
+  No Desktop (projeto local):
+    cd ...\scripts
+    .\Publish-PortalParaShare.ps1
+    .\Publish-PortalParaOperacional.ps1
+
+  Observacao: integracao Milvus foi descontinuada; nao ha watcher/cron de chamados.
+
+================================================================================

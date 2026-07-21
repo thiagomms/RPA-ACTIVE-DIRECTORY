@@ -1,13 +1,13 @@
 <#
 .SYNOPSIS
-    Valida conexão com o Active Directory e lista grupos de um usuário modelo (somente leitura).
+    Valida conexao com o Active Directory e lista grupos de um usuario modelo (somente leitura).
 
 .EXAMPLE
     .\Test-ADConnection.ps1 -ReferenceUser admin1
 #>
 
 param(
-    # Login (sAMAccountName) do usuário modelo para inspecionar grupos
+    # Login (sAMAccountName) do usuario modelo para inspecionar grupos
     [Parameter(Mandatory = $true)]
     [string]$ReferenceUser
 )
@@ -18,7 +18,7 @@ $SettingsPath = Join-Path $ProjectRoot 'config\Settings.psd1'
 function Get-ProvisionSettings {
     <#
     .SYNOPSIS
-        Carrega config\Settings.psd1 com domínio, OU padrão e blacklist de grupos.
+        Carrega config\Settings.psd1 com dominio, OU padrao e blacklist de grupos.
     #>
     return Import-PowerShellDataFile -Path $SettingsPath
 }
@@ -26,7 +26,7 @@ function Get-ProvisionSettings {
 function Show-ReferenceUserReport {
     <#
     .SYNOPSIS
-        Exibe dados do usuário modelo e grupos que seriam copiados ou bloqueados.
+        Exibe dados do usuario modelo e grupos que seriam copiados ou bloqueados.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -45,7 +45,7 @@ function Show-ReferenceUserReport {
     $blocked = $allGroups | Where-Object { $_ -in $BlacklistedGroups }
 
     Write-Host ''
-    Write-Host '=== Usuário modelo ===' -ForegroundColor Cyan
+    Write-Host '=== Usuario modelo ===' -ForegroundColor Cyan
     Write-Host "Login:       $($user.SamAccountName)"
     Write-Host "Nome:        $($user.DisplayName)"
     Write-Host "Habilitado:  $($user.Enabled)"
@@ -53,7 +53,7 @@ function Show-ReferenceUserReport {
     Write-Host "Cargo:       $($user.Title)"
     Write-Host ''
     Write-Host "Grupos totais: $($allGroups.Count)" -ForegroundColor Cyan
-    Write-Host "Grupos copiáveis: $($copiable.Count)" -ForegroundColor Green
+    Write-Host "Grupos copiaveis: $($copiable.Count)" -ForegroundColor Green
     Write-Host "Grupos bloqueados (blacklist): $($blocked.Count)" -ForegroundColor Yellow
 
     if ($copiable.Count -gt 0) {

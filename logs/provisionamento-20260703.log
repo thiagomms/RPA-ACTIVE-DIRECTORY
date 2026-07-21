@@ -1,0 +1,60 @@
+﻿[2026-07-03 09:59:27] [WARN] Modo REAL: usuarios e grupos serao alterados no AD.
+[2026-07-03 09:59:27] [INFO] Modulo ActiveDirectory carregado com sucesso.
+[2026-07-03 09:59:27] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-07-03 09:59:27] [INFO] CSV carregado: 1 registro(s).
+[2026-07-03 09:59:27] [INFO] Processando: thiago.isaura (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-07-03 09:59:27] [INFO] Grupos previstos (1): SG.ARGUS.USER.POSTO.FIXO
+[2026-07-03 09:59:28] [SUCCESS] Usuario 'thiago.isaura' criado com sucesso.
+[2026-07-03 09:59:28] [SUCCESS] Grupo 'SG.ARGUS.USER.POSTO.FIXO' atribuido a 'thiago.isaura'.
+[2026-07-03 09:59:28] [INFO] ---
+[2026-07-03 09:59:28] [INFO] EXECUCAO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0
+[2026-07-03 10:00:45] [WARN] Modo REAL: usuarios e grupos serao alterados no AD.
+[2026-07-03 10:00:45] [INFO] Modulo ActiveDirectory carregado com sucesso.
+[2026-07-03 10:00:45] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-07-03 10:00:45] [INFO] CSV carregado: 1 registro(s).
+[2026-07-03 10:00:45] [INFO] Processando: thiago.esc (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-07-03 10:00:45] [INFO] Grupos previstos (1): SG.ARGUS.USER.POSTO.FIXO
+[2026-07-03 10:00:46] [SUCCESS] Usuario 'thiago.esc' criado com sucesso.
+[2026-07-03 10:00:46] [SUCCESS] Grupo 'SG.ARGUS.USER.POSTO.FIXO' atribuido a 'thiago.esc'.
+[2026-07-03 10:00:46] [INFO] ---
+[2026-07-03 10:00:46] [INFO] EXECUCAO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0
+[2026-07-03 10:02:43] [WARN] Modo REAL: usuarios e grupos serao alterados no AD.
+[2026-07-03 10:02:43] [INFO] Modulo ActiveDirectory carregado com sucesso.
+[2026-07-03 10:02:43] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-07-03 10:02:43] [INFO] CSV carregado: 1 registro(s).
+[2026-07-03 10:02:43] [INFO] Processando: thiago.enzo (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-07-03 10:02:43] [INFO] Grupos previstos (1): SG.ARGUS.USER.POSTO.FIXO
+[2026-07-03 10:02:43] [SUCCESS] Usuario 'thiago.enzo' criado com sucesso.
+[2026-07-03 10:02:43] [SUCCESS] Grupo 'SG.ARGUS.USER.POSTO.FIXO' atribuido a 'thiago.enzo'.
+[2026-07-03 10:02:43] [INFO] ---
+[2026-07-03 10:02:43] [INFO] EXECUCAO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0
+[2026-07-03 10:39:12] [WARN] Modo REAL: usuarios e grupos serao alterados no AD.
+[2026-07-03 10:39:12] [INFO] Modulo ActiveDirectory carregado com sucesso.
+[2026-07-03 10:39:12] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-07-03 10:39:12] [INFO] CSV carregado: 1 registro(s).
+[2026-07-03 10:39:12] [INFO] Processando: xupis.engoles (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-07-03 10:39:12] [INFO] Grupos previstos (1): SG.ARGUS.USER.POSTO.FIXO
+[2026-07-03 10:39:12] [SUCCESS] Usuario 'xupis.engoles' criado com sucesso.
+[2026-07-03 10:39:12] [SUCCESS] Grupo 'SG.ARGUS.USER.POSTO.FIXO' atribuido a 'xupis.engoles'.
+[2026-07-03 10:39:12] [INFO] ---
+[2026-07-03 10:39:12] [INFO] EXECUCAO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0
+[2026-07-03 11:06:00] [WARN] Modo REAL: usuarios e grupos serao alterados no AD.
+[2026-07-03 11:06:00] [INFO] Modulo ActiveDirectory carregado com sucesso.
+[2026-07-03 11:06:00] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-07-03 11:06:00] [INFO] CSV carregado: 1 registro(s).
+[2026-07-03 11:06:00] [INFO] Processando: test.isaura (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-07-03 11:06:01] [INFO] Grupos previstos (1): SG.ARGUS.USER.POSTO.FIXO
+[2026-07-03 11:06:01] [SUCCESS] Usuario 'test.isaura' criado com sucesso.
+[2026-07-03 11:06:01] [SUCCESS] Grupo 'SG.ARGUS.USER.POSTO.FIXO' atribuido a 'test.isaura'.
+[2026-07-03 11:06:01] [INFO] ---
+[2026-07-03 11:06:01] [INFO] EXECUCAO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0
+[2026-07-03 11:07:04] [WARN] Modo REAL: usuarios e grupos serao alterados no AD.
+[2026-07-03 11:07:04] [INFO] Modulo ActiveDirectory carregado com sucesso.
+[2026-07-03 11:07:04] [INFO] Arquivo CSV: C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\data\portal-create.csv
+[2026-07-03 11:07:04] [INFO] CSV carregado: 1 registro(s).
+[2026-07-03 11:07:04] [INFO] Processando: jalin.mula (grupos fixos: SG.ARGUS.USER.POSTO.FIXO)
+[2026-07-03 11:07:05] [INFO] Grupos previstos (1): SG.ARGUS.USER.POSTO.FIXO
+[2026-07-03 11:07:05] [SUCCESS] Usuario 'jalin.mula' criado com sucesso.
+[2026-07-03 11:07:05] [SUCCESS] Grupo 'SG.ARGUS.USER.POSTO.FIXO' atribuido a 'jalin.mula'.
+[2026-07-03 11:07:05] [INFO] ---
+[2026-07-03 11:07:05] [INFO] EXECUCAO REAL finalizada. Sucesso: 1 | Erros: 0 | Falhas de grupo: 0

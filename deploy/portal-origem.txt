@@ -1,0 +1,5 @@
+# Pasta do portal (ja configurada pelo TI em SUPORTE)
+G:\BRASILIA\SUPORTE\RPA-AD
+
+# Opcional: caminho UNC se o G: nao estiver mapeado
+# \\FILES\ARQUIVOS$\BRASILIA\SUPORTE\RPA-AD

@@ -1,0 +1,24 @@
+================================================================================
+  PORTAL ARGUS / AD — DEPARTAMENTO PESSOAL (DP)
+================================================================================
+
+COMO ABRIR
+----------
+  Duplo clique em:  Portal ARGUS - BSB.lnk
+
+  (Alternativa: Abrir-Portal-ARGUS.vbs)
+
+
+COMO CRIAR USUARIO
+------------------
+  1. Abra o portal
+  2. Clique em "Criar Usuario"
+  3. Preencha os dados e confirme
+
+
+PARA O TI
+---------
+  Atualizar esta pasta:
+    scripts\Publish-PortalParaDP.ps1
+
+================================================================================

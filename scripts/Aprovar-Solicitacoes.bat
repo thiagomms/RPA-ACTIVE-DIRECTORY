@@ -1,5 +1,5 @@
 @echo off
-REM Aprovar solicitacoes (TI) — solicita elevacao de Administrador automaticamente
+REM Aprovar solicitacoes (TI) - solicita elevacao de Administrador automaticamente
 setlocal
 
 >nul 2>&1 "%SYSTEMROOT%\system32\cacls.exe" "%SYSTEMROOT%\system32\config\system"

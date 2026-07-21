@@ -104,7 +104,7 @@ def normalize_header(value) -> str:
 
 
 def load_group_mapping(map_path: Path) -> dict[str, str]:
-    """Carrega mapeamento RH -> grupo AD a partir de JSON exportado do Grupos-RH.psd1."""
+    """Carrega mapeamento de rotulos -> grupo AD a partir de JSON exportado do Grupos-OP.psd1."""
     if not map_path.exists():
         raise FileNotFoundError(f"Arquivo de mapeamento não encontrado: {map_path}")
 
@@ -131,7 +131,7 @@ def map_group_label(label: str, group_mapping: dict[str, str]) -> str:
         return cleaned
 
     raise ValueError(
-        f"Permissão '{cleaned}' não mapeada. Atualize config\\Grupos-RH.psd1."
+        f"Permissão '{cleaned}' não mapeada. Atualize config\\Grupos-OP.psd1."
     )
 
 
@@ -304,7 +304,7 @@ def convert_excel_to_csv(
         detail = " | ".join(warnings) if warnings else "Sem detalhes adicionais."
         raise ValueError(
             "Nenhuma linha válida para criação de usuário. "
-            f"Verifique 'Tipo de Solicitação', 'Permissão / grupo' e config\\Grupos-RH.psd1. Detalhes: {detail}"
+            f"Verifique 'Tipo de Solicitação', 'Permissão / grupo' e config\\Grupos-OP.psd1. Detalhes: {detail}"
         )
 
     write_csv(output_path, converted)
@@ -321,7 +321,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--groups-map",
         required=True,
-        help="JSON com mapeamento RH -> grupo AD (gerado pelo PowerShell).",
+        help="JSON com mapeamento rotulo -> grupo AD (gerado pelo PowerShell).",
     )
     parser.add_argument(
         "--include-all-types",

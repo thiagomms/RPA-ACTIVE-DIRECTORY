@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-    Cria usuários internos no Active Directory a partir de um CSV.
+    Cria usuarios internos no Active Directory a partir de um CSV.
 
 .DESCRIPTION
     Gera automaticamente login (primeiro.ultimo) e senha (InicialNome+InicialUltimoSobrenome@2024).
-    Atribui grupos via coluna Grupos e/ou cópia do usuário modelo (UsuarioModelo).
+    Atribui grupos via coluna Grupos e/ou copia do usuario modelo (UsuarioModelo).
 
 .EXAMPLE
     .\New-ADUsersFromCsv.ps1 -CsvPath "..\data\exemplo-usuarios.csv" -DryRun
@@ -25,10 +25,12 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+$script:LogFilePath = $null
+
 function Initialize-ScriptPaths {
     <#
     .SYNOPSIS
-        Define ScriptRoot e ProjectRoot quando PSScriptRoot não está disponível.
+        Define ScriptRoot e ProjectRoot quando PSScriptRoot nao esta disponivel.
     #>
     $scriptRoot = $PSScriptRoot
 
@@ -38,7 +40,7 @@ function Initialize-ScriptPaths {
 
     if ([string]::IsNullOrWhiteSpace($scriptRoot)) {
         throw @"
-Não foi possível localizar a pasta do script.
+Nao foi possivel localizar a pasta do script.
 Execute como arquivo, por exemplo:
   cd C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\scripts
   .\New-ADUsersFromCsv.ps1 -DryRun
@@ -56,11 +58,22 @@ $ScriptRootResolved = $scriptPaths.ScriptRoot
 $ProjectRoot = $scriptPaths.ProjectRoot
 $SettingsPath = Join-Path $ProjectRoot 'config\Settings.psd1'
 . (Join-Path $ScriptRootResolved 'ADUserHelper.ps1')
+. (Join-Path $ScriptRootResolved 'Write-AccessAuditLog.ps1')
+. (Join-Path $ScriptRootResolved 'PortalAuth.ps1')
+
+try {
+    if (-not (Get-PortalAdSamAccountName)) {
+        Initialize-PortalAdSession -ProjectRoot $ProjectRoot -ScriptRootPath $ScriptRootResolved | Out-Null
+    }
+}
+catch {
+    throw "Provisionamento AD: $($_.Exception.Message)"
+}
 
 function Write-ProvisionLog {
     <#
     .SYNOPSIS
-        Grava mensagens de log no console e em arquivo diário na pasta logs.
+        Grava mensagens de log no console e em arquivo diario na pasta logs.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -81,8 +94,14 @@ function Write-ProvisionLog {
         default   { Write-Host $line }
     }
 
-    if ($script:LogFilePath) {
-        Add-Content -Path $script:LogFilePath -Value $line -Encoding UTF8
+    $logPath = $script:LogFilePath
+    if ($logPath -and -not [string]::IsNullOrWhiteSpace($logPath)) {
+        try {
+            Add-Content -Path $logPath -Value $line -Encoding UTF8 -ErrorAction Stop
+        }
+        catch {
+            # Log em arquivo e opcional; nao interrompe provisionamento.
+        }
     }
 }
 
@@ -96,10 +115,33 @@ function Initialize-ProvisionLog {
         [string]$LogFolder
     )
 
-    $logDirectory = Join-Path $ProjectRoot $LogFolder
+    if ([System.IO.Path]::IsPathRooted($LogFolder)) {
+        $logDirectory = $LogFolder
+        if ($LogFolder -match '^([a-zA-Z]):') {
+            $driveRoot = '{0}:\' -f $Matches[1]
+            if (-not (Test-Path -LiteralPath $driveRoot)) {
+                $settings = Get-ProvisionSettings
+                $unc = if ($settings.LogFolderUnc) { [string]$settings.LogFolderUnc } else { '' }
+                if ($unc -and (Test-Path -LiteralPath $unc)) {
+                    $logDirectory = $unc.TrimEnd('\')
+                }
+            }
+        }
+    }
+    else {
+        $logDirectory = Join-Path $ProjectRoot $LogFolder
+    }
 
     if (-not (Test-Path -LiteralPath $logDirectory)) {
-        New-Item -ItemType Directory -Path $logDirectory -Force | Out-Null
+        try {
+            New-Item -ItemType Directory -Path $logDirectory -Force -ErrorAction Stop | Out-Null
+        }
+        catch {
+            $logDirectory = Join-Path $ProjectRoot 'logs'
+            if (-not (Test-Path -LiteralPath $logDirectory)) {
+                New-Item -ItemType Directory -Path $logDirectory -Force -ErrorAction SilentlyContinue | Out-Null
+            }
+        }
     }
 
     $fileName = 'provisionamento-{0}.log' -f (Get-Date -Format 'yyyyMMdd')
@@ -109,10 +151,10 @@ function Initialize-ProvisionLog {
 function Get-ProvisionSettings {
     <#
     .SYNOPSIS
-        Carrega as configurações do arquivo config\Settings.psd1.
+        Carrega as configuracoes do arquivo config\Settings.psd1.
     #>
     if (-not (Test-Path -LiteralPath $SettingsPath)) {
-        throw "Arquivo de configuração não encontrado: $SettingsPath"
+        throw "Arquivo de configuracao nao encontrado: $SettingsPath"
     }
 
     return Import-PowerShellDataFile -Path $SettingsPath
@@ -154,23 +196,23 @@ function Resolve-InputCsvPath {
         }
     }
 
-    throw "Arquivo CSV não encontrado: $normalizedPath"
+    throw "Arquivo CSV nao encontrado: $normalizedPath"
 }
 
 function Test-ActiveDirectoryModule {
     <#
     .SYNOPSIS
-        Verifica se o módulo ActiveDirectory está disponível (RSAT instalado).
+        Verifica se o modulo ActiveDirectory esta disponivel (RSAT instalado).
     #>
     if (-not (Get-Module -ListAvailable -Name ActiveDirectory)) {
         throw @"
-Módulo ActiveDirectory não encontrado.
-Instale o RSAT: Configurações > Aplicativos > Recursos opcionais > Ferramentas RSAT: Active Directory.
+Modulo ActiveDirectory nao encontrado.
+Instale o RSAT: Configuracoes > Aplicativos > Recursos opcionais > Ferramentas RSAT: Active Directory.
 "@
     }
 
     Import-Module ActiveDirectory -ErrorAction Stop
-    Write-ProvisionLog -Level 'INFO' -Message 'Módulo ActiveDirectory carregado com sucesso.'
+    Write-ProvisionLog -Level 'INFO' -Message 'Modulo ActiveDirectory carregado com sucesso.'
 }
 
 function ConvertTo-StringList {
@@ -201,7 +243,7 @@ function ConvertTo-StringList {
 function ConvertTo-TitleCaseName {
     <#
     .SYNOPSIS
-        Converte texto para padrão de nome próprio (ex.: Marilene Pereira Evangelista).
+        Converte texto para padrao de nome proprio (ex.: Marilene Pereira Evangelista).
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -215,7 +257,7 @@ function ConvertTo-TitleCaseName {
 function Get-LastNameToken {
     <#
     .SYNOPSIS
-        Retorna o último sobrenome significativo, ignorando de/da/dos/das.
+        Retorna o ultimo sobrenome significativo, ignorando de/da/dos/das.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -225,7 +267,7 @@ function Get-LastNameToken {
     $tokens = Get-MeaningfulNameTokensFromText -Text $Surname
 
     if (@($tokens).Count -eq 0) {
-        throw 'Sobrenome inválido ou vazio.'
+        throw 'Sobrenome invalido ou vazio.'
     }
 
     return $tokens[-1]
@@ -234,7 +276,7 @@ function Get-LastNameToken {
 function Get-SamAccountNameFromNames {
     <#
     .SYNOPSIS
-        Gera login no padrão primeiro.ultimo em minúsculas (ex.: marilene.evangelista).
+        Gera login no padrao primeiro.ultimo em minusculas (ex.: marilene.evangelista).
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -253,7 +295,7 @@ function Get-SamAccountNameFromNames {
 function Get-DefaultPasswordFromNames {
     <#
     .SYNOPSIS
-        Gera senha inicial: 1ª letra do nome + 1ª letra do último sobrenome + sufixo (ex.: MT@2024).
+        Gera senha inicial: 1a letra do nome + 1a letra do ultimo sobrenome + sufixo (ex.: MT@2024).
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -275,7 +317,7 @@ function Get-DefaultPasswordFromNames {
 function Resolve-UserRowIdentity {
     <#
     .SYNOPSIS
-        Normaliza nomes, login e senha da linha do CSV (automático ou manual).
+        Normaliza nomes, login e senha da linha do CSV (automatico ou manual).
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -333,7 +375,7 @@ function Resolve-UserRowIdentity {
 function Import-UserQueueFromCsv {
     <#
     .SYNOPSIS
-        Lê o CSV de entrada e valida colunas obrigatórias mínimas.
+        Le o CSV de entrada e valida colunas obrigatorias minimas.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -341,7 +383,7 @@ function Import-UserQueueFromCsv {
     )
 
     if (-not (Test-Path -LiteralPath $Path)) {
-        throw "Arquivo CSV não encontrado: $Path"
+        throw "Arquivo CSV nao encontrado: $Path"
     }
 
     $requiredColumns = @('NomeCompleto', 'PrimeiroNome', 'Sobrenome')
@@ -349,13 +391,13 @@ function Import-UserQueueFromCsv {
     $rows = @(Import-Csv -Path $Path -Encoding UTF8)
 
     if ($rows.Count -eq 0) {
-        throw 'O CSV está vazio ou não contém registros.'
+        throw 'O CSV esta vazio ou nao contem registros.'
     }
 
     $csvColumns = $rows[0].PSObject.Properties.Name
     foreach ($column in $requiredColumns) {
         if ($column -notin $csvColumns) {
-            throw "Coluna obrigatória ausente no CSV: $column"
+            throw "Coluna obrigatoria ausente no CSV: $column"
         }
     }
 
@@ -366,7 +408,7 @@ function Import-UserQueueFromCsv {
 function Get-ExplicitGroupsFromRow {
     <#
     .SYNOPSIS
-        Lê grupos fixos da coluna Grupos (separados por vírgula ou ponto e vírgula).
+        Le grupos fixos da coluna Grupos (separados por virgula ou ponto e virgula).
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -395,7 +437,7 @@ function Get-ExplicitGroupsFromRow {
 function Get-CsvRowOptionalValue {
     <#
     .SYNOPSIS
-        Lê coluna opcional do CSV sem erro quando ausente (StrictMode).
+        Le coluna opcional do CSV sem erro quando ausente (StrictMode).
     #>
     param(
         [Parameter(Mandatory = $true)]$Row,
@@ -436,7 +478,7 @@ function Resolve-TargetOU {
 function Get-SafeReferenceGroups {
     <#
     .SYNOPSIS
-        Obtém grupos do usuário modelo, removendo blacklist e Domain Users.
+        Obtem grupos do usuario modelo, removendo blacklist e Domain Users.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -446,9 +488,11 @@ function Get-SafeReferenceGroups {
         [string[]]$BlacklistedGroups
     )
 
-    $referenceUser = Get-ADUser -Identity $ReferenceSamAccountName -Properties MemberOf -ErrorAction Stop
+    $adParams = Get-PortalAdCredentialSplat
 
-    $groups = @(Get-ADPrincipalGroupMembership -Identity $referenceUser |
+    $referenceUser = Get-ADUser -Identity $ReferenceSamAccountName -Properties MemberOf -ErrorAction Stop @adParams
+
+    $groups = @(Get-ADPrincipalGroupMembership -Identity $referenceUser @adParams |
         Where-Object {
             $_.Name -notin $BlacklistedGroups -and
             $_.SamAccountName -ne 'Domain Users'
@@ -456,7 +500,7 @@ function Get-SafeReferenceGroups {
         Select-Object -ExpandProperty Name -Unique)
 
     Write-ProvisionLog -Level 'INFO' -Message (
-        "Usuário modelo '{0}': {1} grupo(s) elegível(is) para cópia." -f $ReferenceSamAccountName, @($groups).Count
+        "Usuario modelo '{0}': {1} grupo(s) elegivel(is) para copia." -f $ReferenceSamAccountName, @($groups).Count
     )
 
     return $groups
@@ -465,7 +509,7 @@ function Get-SafeReferenceGroups {
 function Test-NewUserPreconditions {
     <#
     .SYNOPSIS
-        Valida login disponível, usuário modelo (se informado) e existência dos grupos fixos.
+        Valida login disponivel, usuario modelo (se informado) e existencia dos grupos fixos.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -475,20 +519,22 @@ function Test-NewUserPreconditions {
         [string[]]$ExplicitGroups
     )
 
-    $existingUser = Get-ADUser -Filter "SamAccountName -eq '$SamAccountName'" -ErrorAction SilentlyContinue
+    $adParams = Get-PortalAdCredentialSplat
+
+    $existingUser = Get-ADUser -Filter "SamAccountName -eq '$SamAccountName'" -ErrorAction SilentlyContinue @adParams
     if ($existingUser) {
-        throw "Usuário '$SamAccountName' já existe no Active Directory."
+        throw "Usuario '$SamAccountName' ja existe no Active Directory."
     }
 
     if (-not [string]::IsNullOrWhiteSpace($ReferenceSamAccountName)) {
-        $referenceUser = Get-ADUser -Filter "SamAccountName -eq '$ReferenceSamAccountName'" -ErrorAction SilentlyContinue
+        $referenceUser = Get-ADUser -Filter "SamAccountName -eq '$ReferenceSamAccountName'" -ErrorAction SilentlyContinue @adParams
         if (-not $referenceUser) {
-            throw "Usuário modelo '$ReferenceSamAccountName' não encontrado no Active Directory."
+            throw "Usuario modelo '$ReferenceSamAccountName' nao encontrado no Active Directory."
         }
 
         if (-not $referenceUser.Enabled) {
             Write-ProvisionLog -Level 'WARN' -Message (
-                "Usuário modelo '$ReferenceSamAccountName' está desabilitado. Revise se os acessos ainda são válidos."
+                "Usuario modelo '$ReferenceSamAccountName' esta desabilitado. Revise se os acessos ainda sao validos."
             )
         }
     }
@@ -496,9 +542,9 @@ function Test-NewUserPreconditions {
     $explicitGroups = ConvertTo-StringList -Value $ExplicitGroups
 
     foreach ($groupName in $explicitGroups) {
-        $group = Get-ADGroup -Filter "Name -eq '$groupName'" -ErrorAction SilentlyContinue
+        $group = Get-ADGroup -Filter "Name -eq '$groupName'" -ErrorAction SilentlyContinue @adParams
         if (-not $group) {
-            throw "Grupo fixo '$groupName' não encontrado no Active Directory."
+            throw "Grupo fixo '$groupName' nao encontrado no Active Directory."
         }
     }
 }
@@ -524,7 +570,7 @@ function Resolve-GroupAssignmentPlan {
     }
 
     if (@($explicitGroups).Count -eq 0 -and [string]::IsNullOrWhiteSpace($referenceSam)) {
-        throw 'Informe a coluna Grupos e/ou UsuarioModelo para definir as permissões.'
+        throw 'Informe a coluna Grupos e/ou UsuarioModelo para definir as permissoes.'
     }
 
     $groupNames = @($explicitGroups)
@@ -540,7 +586,7 @@ function Resolve-GroupAssignmentPlan {
 function New-InternalADUser {
     <#
     .SYNOPSIS
-        Cria o objeto de usuário no Active Directory com os atributos normalizados.
+        Cria o objeto de usuario no Active Directory com os atributos normalizados.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -558,12 +604,16 @@ function New-InternalADUser {
         [Parameter(Mandatory = $true)]
         [bool]$ChangePasswordAtLogon,
 
+        [Parameter(Mandatory = $true)]
+        [bool]$PasswordNeverExpires,
+
         [switch]$DryRun
     )
 
     $samAccountName = $Identity.SamAccountName
     $upn = '{0}{1}' -f $samAccountName, $UPNSuffix
     $securePassword = ConvertTo-SecureString $Identity.Password -AsPlainText -Force
+    $effectiveChangeAtLogon = $ChangePasswordAtLogon -and -not $PasswordNeverExpires
 
     $newUserParams = @{
         Name                  = $Identity.DisplayName
@@ -576,7 +626,8 @@ function New-InternalADUser {
         Path                  = $TargetOU
         AccountPassword       = $securePassword
         Enabled               = $true
-        ChangePasswordAtLogon = $ChangePasswordAtLogon
+        ChangePasswordAtLogon = $effectiveChangeAtLogon
+        PasswordNeverExpires  = $PasswordNeverExpires
     }
 
     if ($UserRow.PSObject.Properties.Name -contains 'Departamento' -and -not [string]::IsNullOrWhiteSpace($UserRow.Departamento)) {
@@ -595,15 +646,20 @@ function New-InternalADUser {
         return $null
     }
 
+    $adParams = Get-PortalAdCredentialSplat
+    if ($adParams.Credential) {
+        $newUserParams.Credential = $adParams.Credential
+    }
+
     $createdUser = New-ADUser @newUserParams
-    Write-ProvisionLog -Level 'SUCCESS' -Message "Usuário '$samAccountName' criado com sucesso."
+    Write-ProvisionLog -Level 'SUCCESS' -Message "Usuario '$samAccountName' criado com sucesso."
     return $createdUser
 }
 
 function Add-ADUserToGroups {
     <#
     .SYNOPSIS
-        Adiciona o usuário aos grupos informados; tenta DN completo se falhar por nome.
+        Adiciona o usuario aos grupos informados; tenta DN completo se falhar por nome.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -617,6 +673,7 @@ function Add-ADUserToGroups {
 
     $failedCount = 0
     $GroupNames = @($GroupNames)
+    $adParams = Get-PortalAdCredentialSplat
 
     if (@($GroupNames).Count -eq 0) {
         Write-ProvisionLog -Level 'WARN' -Message "Nenhum grupo para atribuir a '$SamAccountName'."
@@ -632,14 +689,14 @@ function Add-ADUserToGroups {
         }
 
         try {
-            Add-ADGroupMember -Identity $groupName -Members $SamAccountName -ErrorAction Stop
-            Write-ProvisionLog -Level 'SUCCESS' -Message "Grupo '$groupName' atribuído a '$SamAccountName'."
+            Add-ADGroupMember -Identity $groupName -Members $SamAccountName -ErrorAction Stop @adParams
+            Write-ProvisionLog -Level 'SUCCESS' -Message "Grupo '$groupName' atribuido a '$SamAccountName'."
         }
         catch {
             try {
-                $group = Get-ADGroup -Filter "Name -eq '$groupName'" -ErrorAction Stop
-                Add-ADGroupMember -Identity $group.DistinguishedName -Members $SamAccountName -ErrorAction Stop
-                Write-ProvisionLog -Level 'SUCCESS' -Message "Grupo '$groupName' atribuído a '$SamAccountName' (via DN)."
+                $group = Get-ADGroup -Filter "Name -eq '$groupName'" -ErrorAction Stop @adParams
+                Add-ADGroupMember -Identity $group.DistinguishedName -Members $SamAccountName -ErrorAction Stop @adParams
+                Write-ProvisionLog -Level 'SUCCESS' -Message "Grupo '$groupName' atribuido a '$SamAccountName' (via DN)."
             }
             catch {
                 $failedCount++
@@ -656,7 +713,7 @@ function Add-ADUserToGroups {
 function Invoke-UserProvisioning {
     <#
     .SYNOPSIS
-        Orquestra validação, criação de usuário e atribuição de grupos para cada linha do CSV.
+        Orquestra validacao, criacao de usuario e atribuicao de grupos para cada linha do CSV.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -719,6 +776,7 @@ function Invoke-UserProvisioning {
                 -TargetOU $targetOU `
                 -UPNSuffix $Settings.UPNSuffix `
                 -ChangePasswordAtLogon ([bool]$Settings.ChangePasswordAtLogon) `
+                -PasswordNeverExpires $(if ($null -ne $Settings.PasswordNeverExpires) { [bool]$Settings.PasswordNeverExpires } else { $false }) `
                 -DryRun:$DryRun | Out-Null
 
             $failedGroups = Add-ADUserToGroups `
@@ -731,7 +789,7 @@ function Invoke-UserProvisioning {
             if ($failedGroups -gt 0) {
                 $errorCount++
                 Write-ProvisionLog -Level 'WARN' -Message (
-                    "Usuário '$samAccountName' criado/processado, mas $failedGroups grupo(s) falharam."
+                    "Usuario '$samAccountName' criado/processado, mas $failedGroups grupo(s) falharam."
                 )
             }
             else {
@@ -748,7 +806,7 @@ function Invoke-UserProvisioning {
         Write-ProvisionLog -Level 'INFO' -Message '---'
     }
 
-    $modeLabel = if ($DryRun) { 'DRY-RUN' } else { 'EXECUÇÃO REAL' }
+    $modeLabel = if ($DryRun) { 'DRY-RUN' } else { 'EXECUCAO REAL' }
     Write-ProvisionLog -Level 'INFO' -Message (
         "$modeLabel finalizada. Sucesso: $successCount | Erros: $errorCount | Falhas de grupo: $groupErrorCount"
     )
@@ -762,13 +820,23 @@ function Invoke-UserProvisioning {
 
 try {
     $settings = Get-ProvisionSettings
-    Initialize-ProvisionLog -LogFolder $settings.LogFolder
+    $logFolderTarget = $settings.LogFolder
+    try {
+        $logFolderTarget = Get-SharedLogFolderPath -ProjectRoot $ProjectRoot
+    }
+    catch {
+        if ([string]::IsNullOrWhiteSpace($logFolderTarget)) {
+            $logFolderTarget = Join-Path $ProjectRoot 'logs'
+        }
+    }
+
+    Initialize-ProvisionLog -LogFolder $logFolderTarget
 
     if ($DryRun) {
-        Write-ProvisionLog -Level 'WARN' -Message 'Modo DRY-RUN ativo: nenhuma alteração será feita no AD.'
+        Write-ProvisionLog -Level 'WARN' -Message 'Modo DRY-RUN ativo: nenhuma alteracao sera feita no AD.'
     }
     else {
-        Write-ProvisionLog -Level 'WARN' -Message 'Modo REAL: usuários e grupos serão alterados no AD.'
+        Write-ProvisionLog -Level 'WARN' -Message 'Modo REAL: usuarios e grupos serao alterados no AD.'
     }
 
     Test-ActiveDirectoryModule

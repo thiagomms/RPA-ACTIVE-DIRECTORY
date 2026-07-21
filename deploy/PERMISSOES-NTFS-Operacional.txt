@@ -1,0 +1,38 @@
+================================================================================
+  PERMISSOES NTFS - OPERACIONAL (dados unificados)
+================================================================================
+
+Grupo: SG.FS.BRASILIA.OPERACIONAL
+
+MODELO
+------
+  Portal, VM/cron e painel usam:
+    G:\BRASILIA\OPERACIONAL\ARGUS
+
+
+1) PORTAL + DADOS
+-----------------
+  G:\BRASILIA                          -> Traverse
+  G:\BRASILIA\OPERACIONAL              -> Leitura + execucao
+  G:\BRASILIA\OPERACIONAL\ARGUS        -> Leitura + execucao
+  G:\BRASILIA\OPERACIONAL\ARGUS\logs   -> Modificar
+  G:\BRASILIA\OPERACIONAL\ARGUS\historico -> Modificar
+  G:\BRASILIA\OPERACIONAL\ARGUS\solicitacoes -> Modificar
+
+
+2) EXEMPLO ICACLS (ajuste DOMINIO\grupo)
+---------------------------------------
+  icacls "G:\BRASILIA\OPERACIONAL\ARGUS" /grant "DOMINIO\SG.FS.BRASILIA.OPERACIONAL:(OI)(CI)(RX)"
+  icacls "G:\BRASILIA\OPERACIONAL\ARGUS\logs" /grant "DOMINIO\SG.FS.BRASILIA.OPERACIONAL:(OI)(CI)(M)"
+  icacls "G:\BRASILIA\OPERACIONAL\ARGUS\historico" /grant "DOMINIO\SG.FS.BRASILIA.OPERACIONAL:(OI)(CI)(M)"
+  icacls "G:\BRASILIA\OPERACIONAL\ARGUS\solicitacoes" /grant "DOMINIO\SG.FS.BRASILIA.OPERACIONAL:(OI)(CI)(M)"
+
+
+3) MIGRAR HISTORICO ANTIGO (uma vez)
+------------------------------------
+  Se existir planilha antiga no SUPORTE, copie para o novo caminho:
+
+  copy "G:\BRASILIA\SUPORTE\RPA-AD\historico\solicitacoes-historico.csv" ^
+       "G:\BRASILIA\OPERACIONAL\ARGUS\historico\solicitacoes-historico.csv"
+
+================================================================================

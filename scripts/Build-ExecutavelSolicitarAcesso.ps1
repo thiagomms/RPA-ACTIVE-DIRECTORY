@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
     Gera Solicitar-Acesso.exe na pasta scripts (atalho que abre PowerShell + interface).
-    Requer .NET Framework (csc.exe) — presente na maioria dos Windows corporativos.
+    Requer .NET Framework (csc.exe) - presente na maioria dos Windows corporativos.
 
 .EXAMPLE
     .\Build-ExecutavelSolicitarAcesso.ps1
@@ -28,7 +28,7 @@ function Get-CSharpCompilerPath {
     foreach ($path in $candidates) {
         if (Test-Path -LiteralPath $path) { return $path }
     }
-    throw 'Compilador C# (csc.exe) não encontrado. Use Criar-AtalhoAreaTrabalho.ps1 como alternativa.'
+    throw 'Compilador C# (csc.exe) nao encontrado. Use Criar-AtalhoAreaTrabalho.ps1 como alternativa.'
 }
 
 function Build-SolicitarAcessoLauncherExe {
@@ -64,7 +64,7 @@ public static class SolicitarAcessoLauncher
         if (!File.Exists(ps1))
         {
             MessageBox.Show(
-                "Arquivo não encontrado:\n" + ps1 + "\n\nMantenha o .exe na pasta scripts do projeto.",
+                "Arquivo nao encontrado:\n" + ps1 + "\n\nMantenha o .exe na pasta scripts do projeto.",
                 "Solicitar Acesso AD",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
@@ -109,14 +109,14 @@ public static class SolicitarAcessoLauncher
 
 $outDir = $PSScriptRoot
 $exePath = Build-SolicitarAcessoLauncherExe -OutputDirectory $outDir
-Write-Host "Executável gerado: $exePath" -ForegroundColor Green
+Write-Host "Executavel gerado: $exePath" -ForegroundColor Green
 
 if ($CopiarParaAreaTrabalho) {
     $desktop = [Environment]::GetFolderPath('Desktop')
     $dest = Join-Path $desktop 'Solicitar-Acesso.exe'
     Copy-Item -LiteralPath $exePath -Destination $dest -Force
-    Write-Host "Copiado para Área de Trabalho: $dest" -ForegroundColor Green
-    Write-Host 'IMPORTANTE: O .exe na Área de Trabalho precisa dos arquivos .ps1 na pasta scripts.' -ForegroundColor Yellow
+    Write-Host "Copiado para Area de Trabalho: $dest" -ForegroundColor Green
+    Write-Host 'IMPORTANTE: O .exe na Area de Trabalho precisa dos arquivos .ps1 na pasta scripts.' -ForegroundColor Yellow
     Write-Host 'Recomendado: use o atalho .lnk (Criar-AtalhoAreaTrabalho.ps1) ou mantenha o .exe junto com os scripts.' -ForegroundColor Yellow
 }
 

@@ -3,8 +3,8 @@
     Converte export Excel do Microsoft Forms para CSV do provisionamento AD.
 
 .DESCRIPTION
-    Usa convert_forms_excel.py (openpyxl) e config\Grupos-RH.psd1 para mapear permissões.
-    Por padrão exporta apenas solicitações "Criar novo usuário".
+    Usa convert_forms_excel.py (openpyxl) e config\Grupos-OP.psd1 para mapear permissoes.
+    Por padrao exporta apenas solicitacoes "Criar novo usuario".
 
 .EXAMPLE
     .\Convert-FormsExcelToCsv.ps1 -ExcelPath "..\data\PEDIDOS DE USUARIOS(1-1).xlsx"
@@ -32,7 +32,10 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
-$GruposRhPath = Join-Path $ProjectRoot 'config\Grupos-RH.psd1'
+$GruposOpPath = Join-Path $ProjectRoot 'config\Grupos-OP.psd1'
+if (-not (Test-Path -LiteralPath $GruposOpPath)) {
+    $GruposOpPath = Join-Path $ProjectRoot 'config\Grupos-RH.psd1'
+}
 $PythonScript = Join-Path $PSScriptRoot 'convert_forms_excel.py'
 $RequirementsFile = Join-Path $ProjectRoot 'requirements.txt'
 
@@ -70,12 +73,12 @@ function Resolve-InputFilePath {
     )
 
     if ([string]::IsNullOrWhiteSpace($Path)) {
-        throw "$Description não informado."
+        throw "$Description nao informado."
     }
 
     $fullPath = [System.IO.Path]::GetFullPath($Path.Trim().Trim('"'))
     if (-not (Test-Path -LiteralPath $fullPath)) {
-        throw "$Description não encontrado: $fullPath"
+        throw "$Description nao encontrado: $fullPath"
     }
 
     return $fullPath
@@ -112,7 +115,7 @@ function Invoke-PythonCommand {
 function Test-PythonCandidate {
     <#
     .SYNOPSIS
-        Valida se um executável Python responde e possui openpyxl instalado.
+        Valida se um executavel Python responde e possui openpyxl instalado.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -141,7 +144,7 @@ function Test-PythonCandidate {
 function Get-PythonCommand {
     <#
     .SYNOPSIS
-        Localiza Python válido (evita stub da Microsoft Store e PATH inconsistente).
+        Localiza Python valido (evita stub da Microsoft Store e PATH inconsistente).
     #>
     $candidates = @()
 
@@ -188,16 +191,16 @@ function Get-PythonCommand {
     }
 
     throw @"
-Python 3 com openpyxl não encontrado neste terminal.
+Python 3 com openpyxl nao encontrado neste terminal.
 Instale com: py -3 -m pip install -r "$RequirementsFile"
-Ou use o terminal do Cursor, que já possui o ambiente configurado.
+Ou use o terminal do Cursor, que ja possui o ambiente configurado.
 "@
 }
 
 function Test-PythonDependency {
     <#
     .SYNOPSIS
-        Confirma openpyxl e instala dependências se necessário.
+        Confirma openpyxl e instala dependencias se necessario.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -209,14 +212,14 @@ function Test-PythonDependency {
     )
 
     if ($check.ExitCode -eq 0 -and $check.Output) {
-        Write-ConvertLog -Level 'INFO' -Message "openpyxl disponível (versão $($check.Output[-1])."
+        Write-ConvertLog -Level 'INFO' -Message "openpyxl disponivel (versao $($check.Output[-1])."
         return
     }
 
-    Write-ConvertLog -Level 'WARN' -Message 'openpyxl não encontrado. Instalando dependências...'
+    Write-ConvertLog -Level 'WARN' -Message 'openpyxl nao encontrado. Instalando dependencias...'
 
     if (-not (Test-Path -LiteralPath $RequirementsFile)) {
-        throw "Arquivo requirements.txt não encontrado: $RequirementsFile"
+        throw "Arquivo requirements.txt nao encontrado: $RequirementsFile"
     }
 
     $pip = Invoke-PythonCommand -Executable $PythonInfo.Executable -Arguments (
@@ -238,14 +241,14 @@ function Test-PythonDependency {
 function Export-GroupMappingJson {
     <#
     .SYNOPSIS
-        Exporta config\Grupos-RH.psd1 para JSON temporário consumido pelo Python.
+        Exporta config\Grupos-OP.psd1 para JSON temporario consumido pelo Python.
     #>
-    if (-not (Test-Path -LiteralPath $GruposRhPath)) {
-        throw "Arquivo não encontrado: $GruposRhPath"
+    if (-not (Test-Path -LiteralPath $GruposOpPath)) {
+        throw "Arquivo nao encontrado: $GruposOpPath"
     }
 
-    $gruposConfig = Import-PowerShellDataFile -Path $GruposRhPath
-    $tempJson = Join-Path ([System.IO.Path]::GetTempPath()) ("grupos-rh-{0}.json" -f ([guid]::NewGuid().ToString()))
+    $gruposConfig = Import-PowerShellDataFile -Path $GruposOpPath
+    $tempJson = Join-Path ([System.IO.Path]::GetTempPath()) ("grupos-op-{0}.json" -f ([guid]::NewGuid().ToString()))
 
     $gruposConfig.Grupos | ConvertTo-Json -Depth 3 | Set-Content -Path $tempJson -Encoding UTF8
     return $tempJson
@@ -315,11 +318,11 @@ function Invoke-FormsExcelConversion {
                 throw $trace
             }
 
-            throw "Conversão falhou (exit code $exitCode)."
+            throw "Conversao falhou (exit code $exitCode)."
         }
 
         if (-not (Test-Path -LiteralPath $OutputFullPath)) {
-            throw "CSV não foi gerado: $OutputFullPath"
+            throw "CSV nao foi gerado: $OutputFullPath"
         }
 
         Write-ConvertLog -Level 'SUCCESS' -Message "CSV gerado: $OutputFullPath"
@@ -355,7 +358,7 @@ try {
         & $provisionScript @provisionParams
     }
     else {
-        Write-ConvertLog -Level 'INFO' -Message "Próximo passo: .\New-ADUsersFromCsv.ps1 -CsvPath `"$csvPath`" -DryRun"
+        Write-ConvertLog -Level 'INFO' -Message "Proximo passo: .\New-ADUsersFromCsv.ps1 -CsvPath `"$csvPath`" -DryRun"
     }
 }
 catch {

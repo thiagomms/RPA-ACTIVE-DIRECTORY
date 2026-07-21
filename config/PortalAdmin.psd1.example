@@ -1,0 +1,19 @@
+@{
+    # Conta de dominio com delegacao no AD (operacoes do portal)
+    # Copie este arquivo para PortalAdmin.psd1 e preencha a senha.
+    # NAO versionar PortalAdmin.psd1 no Git (contem senha).
+
+    SamAccountName = 'thiagosantosadm'
+
+    # Opcional: se vazio, monta DOMINIO\SamAccountName a partir de Settings.psd1 (Domain)
+    UserName = 'lacerdapar\thiagosantosadm'
+
+    # Opcional: servidor DNS do dominio (padrao: Settings.psd1 -> Domain)
+    # DomainDns = 'lacerdapar.intranet'
+
+    # Opcional: sufixo UPN para tentativa de login (padrao: Settings.psd1 -> UPNSuffix)
+    # UpnSuffix = '@brasiliaseg.com.br'
+
+    # Senha da conta acima (visivel apenas para TI no arquivo local ou no G:)
+    Password = 'COLOQUE_A_SENHA_AQUI'
+}

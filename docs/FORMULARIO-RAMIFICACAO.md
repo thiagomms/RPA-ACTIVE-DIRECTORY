@@ -53,7 +53,7 @@ Use **sem duplicatas**:
 ○ Outra (informar na observação)
 ```
 
-Mapeamento técnico: `config\Grupos-RH.psd1`
+Mapeamento técnico: `config\Grupos-OP.psd1`
 
 ---
 

@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    Interface TI: lista solicitações na pasta G:, aprova (Sim) ou rejeita (Não) e executa no AD.
+    Interface TI: lista solicitacoes na pasta G:, aprova (Sim) ou rejeita (Nao) e executa no AD.
 
 .EXAMPLE
     .\Show-AprovarSolicitacoes.ps1
@@ -24,7 +24,7 @@ Add-Type -AssemblyName System.Drawing
 
 $queueConfig = Get-AccessRequestQueueConfig -ProjectRoot $ProjectRoot
 $settingsPath = Join-Path $ProjectRoot 'config\Settings.psd1'
-$auditLogFolder = Join-Path $ProjectRoot 'logs'
+$auditLogFolder = Get-SharedLogFolderPath -ProjectRoot $ProjectRoot
 
 $script:pendingItems = @()
 $script:selectedItem = $null
@@ -37,7 +37,7 @@ function Show-ErrorMessage {
 function Append-AprovadorLog {
     <#
     .SYNOPSIS
-        Adiciona linha ao painel de log da tela de aprovação.
+        Adiciona linha ao painel de log da tela de aprovacao.
     #>
     param(
         [System.Windows.Forms.TextBox]$LogBox,
@@ -52,7 +52,7 @@ function Append-AprovadorLog {
 function Load-SelectedRequestIntoForm {
     <#
     .SYNOPSIS
-        Preenche campos de edição com os dados da solicitação selecionada.
+        Preenche campos de edicao com os dados da solicitacao selecionada.
     #>
     param(
         $Item,
@@ -90,7 +90,7 @@ function Load-SelectedRequestIntoForm {
         "Solicitante: $($req.Solicitante) ($($req.Maquina))"
         "Tipo: $($req.TipoSolicitacao)"
         "Senha solicitada pelo RH: $(if ($req.SenhaSolicitada) { $req.SenhaSolicitada } else { '(nao informada)' })"
-        "Observação: $(if ($req.Observacao) { $req.Observacao } else { '(nenhuma)' })"
+        "Observacao: $(if ($req.Observacao) { $req.Observacao } else { '(nenhuma)' })"
     )
     if ($req.AvisoDuplicata) {
         $detalhes += ''
@@ -157,7 +157,7 @@ function Load-SelectedRequestIntoForm {
 }
 
 $form = New-Object System.Windows.Forms.Form
-$form.Text = 'Aprovar Solicitacoes - TI'
+$form.Text = 'Aprovar Solicitacoes - TI (SUPORTE) | Historico: OPERACIONAL'
 $form.Width = 720
 $form.Height = 640
 $form.StartPosition = 'CenterScreen'
@@ -247,13 +247,13 @@ $btnAtualizar.Size = New-Object System.Drawing.Size 120, 32
 $form.Controls.Add($btnAtualizar)
 
 $btnSim = New-Object System.Windows.Forms.Button
-$btnSim.Text = 'Sim — executar'
+$btnSim.Text = 'Sim - executar'
 $btnSim.Location = New-Object System.Drawing.Point 145, 442
 $btnSim.Size = New-Object System.Drawing.Size 130, 32
 $form.Controls.Add($btnSim)
 
 $btnNao = New-Object System.Windows.Forms.Button
-$btnNao.Text = 'Não — rejeitar'
+$btnNao.Text = 'Nao - rejeitar'
 $btnNao.Location = New-Object System.Drawing.Point 285, 442
 $btnNao.Size = New-Object System.Drawing.Size 120, 32
 $btnNao.ForeColor = [System.Drawing.Color]::DarkRed
@@ -313,14 +313,14 @@ $btnAtualizar.Add_Click($refreshList)
 
 $btnNao.Add_Click({
         if ($null -eq $script:selectedItem) {
-            Show-ErrorMessage 'Selecione uma solicitação na lista.'
+            Show-ErrorMessage 'Selecione uma solicitacao na lista.'
             return
         }
 
         $req = $script:selectedItem.Request
         $confirm = [System.Windows.Forms.MessageBox]::Show(
-            "Rejeitar solicitação?`n`nProtocolo: $($req.Id)`nTipo: $($req.TipoSolicitacao)",
-            'Confirmar rejeição',
+            "Rejeitar solicitacao?`n`nProtocolo: $($req.Id)`nTipo: $($req.TipoSolicitacao)",
+            'Confirmar rejeicao',
             'YesNo',
             'Warning'
         )
@@ -336,7 +336,7 @@ $btnNao.Add_Click({
                 -Observacao "Protocolo $($req.Id) | Solicitante $($req.Solicitante)"
 
             $line = Write-AccessRequestQueueLog -QueueConfig $queueConfig -Level 'WARN' `
-                -RequestId $req.Id -Message 'Solicitação rejeitada pela TI'
+                -RequestId $req.Id -Message 'Solicitacao rejeitada pela TI'
             Append-AprovadorLog -LogBox $txtLog -Line $line
             & $refreshList
         }
@@ -347,7 +347,7 @@ $btnNao.Add_Click({
 
 $btnSim.Add_Click({
         if ($null -eq $script:selectedItem) {
-            Show-ErrorMessage 'Selecione uma solicitação na lista.'
+            Show-ErrorMessage 'Selecione uma solicitacao na lista.'
             return
         }
 
@@ -358,32 +358,56 @@ $btnSim.Add_Click({
         $nome = $txtNome.Text.Trim()
 
         if ([string]$req.TipoSolicitacao -match 'exclus') {
+            # Painel TI (SUPORTE): exclui no AD e atualiza historico do OPERACIONAL.
             $loginExcl = if ($login) { $login } else { [string]$req.Login }
             $motivo = [string]$req.Observacao
+            if ([string]::IsNullOrWhiteSpace($loginExcl)) {
+                Show-ErrorMessage 'Informe o login do usuario a excluir.'
+                return
+            }
+
             $confirmExcl = [System.Windows.Forms.MessageBox]::Show(
-                "Pedido de EXCLUSAO de usuario.`n`nLogin: $loginExcl`nNome: $($req.NomeCompleto)`nMotivo: $motivo`n`nConfirme que a exclusao foi feita manualmente no AD para arquivar este pedido.",
-                'Arquivar pedido de exclusao',
+                ("EXCLUIR usuario do Active Directory?`n`n" +
+                    "Login: $loginExcl`nNome: $($req.NomeCompleto)`nMotivo: $motivo`n`n" +
+                    "Apos a exclusao, o pedido sera marcado como Processado no historico do Operacional.`n`n" +
+                    "Esta acao e permanente."),
+                'Confirmar exclusao no AD',
                 'YesNo',
-                'Question'
+                'Warning'
             )
             if ($confirmExcl -ne 'Yes') { return }
 
             try {
-                Move-AccessRequestFile -QueueConfig $queueConfig `
-                    -SourceFilePath $script:selectedItem.FilePath `
-                    -Destino 'Processada' -Resultado 'Sucesso' `
-                    -Observacao "Exclusao processada manualmente. Motivo: $motivo" | Out-Null
+                $msgAd = Invoke-ApprovedAccessRequest -Request $req `
+                    -SamAccountName $loginExcl -Senha '' -Grupo '' -ProjectRoot $ProjectRoot
+
+                $obsResolucao = "Exclusao no AD pelo painel TI. Motivo: $motivo"
+                $fecho = Complete-PendingExclusionRequests -QueueConfig $queueConfig `
+                    -Login $loginExcl `
+                    -Protocolo ([string]$req.Id) `
+                    -Observacao $obsResolucao `
+                    -SourceFilePath $script:selectedItem.FilePath
 
                 Write-AccessAuditLog -LogFolder $auditLogFolder -TipoSolicitacao $req.TipoSolicitacao `
                     -Resultado 'Sucesso' -Nome $req.NomeCompleto -Login $loginExcl `
-                    -Observacao "Protocolo $($req.Id) | Exclusao manual no AD. $motivo"
+                    -Observacao "Protocolo $($req.Id) | $obsResolucao | Historico CSV: $($fecho.LinhasHistorico) linha(s)"
 
                 $line = Write-AccessRequestQueueLog -QueueConfig $queueConfig -Level 'SUCCESS' `
-                    -RequestId $req.Id -Message "Pedido de exclusao arquivado para '$loginExcl'"
+                    -RequestId $req.Id `
+                    -Message "Usuario '$loginExcl' excluido no AD. Historico Processado: $($fecho.LinhasHistorico) linha(s). $($fecho.HistoricoCsv)"
                 Append-AprovadorLog -LogBox $txtLog -Line $line
+                [System.Windows.Forms.MessageBox]::Show(
+                    "$msgAd`n`nHistorico Operacional atualizado: $($fecho.LinhasHistorico) linha(s) -> Processado.`n$($fecho.HistoricoCsv)",
+                    'Exclusao concluida',
+                    'OK',
+                    'Information'
+                ) | Out-Null
                 & $refreshList
             }
             catch {
+                Write-AccessAuditLog -LogFolder $auditLogFolder -TipoSolicitacao $req.TipoSolicitacao `
+                    -Resultado 'Erro' -Nome $req.NomeCompleto -Login $loginExcl `
+                    -Observacao $_.Exception.Message
                 Show-ErrorMessage $_.Exception.Message
             }
             return
@@ -399,8 +423,8 @@ $btnSim.Add_Click({
             if ($nameCheck.Exists) {
                 $warn = Format-ADFullNameDuplicateWarning -Matches $nameCheck.Matches
                 $confirmDup = [System.Windows.Forms.MessageBox]::Show(
-                    "$warn`n`nExecutar CRIAÇÃO mesmo assim?",
-                    'Nome já existe',
+                    "$warn`n`nExecutar CRIACAO mesmo assim?",
+                    'Nome ja existe',
                     'YesNo',
                     'Warning'
                 )
@@ -418,7 +442,7 @@ $btnSim.Add_Click({
 
         $confirm = [System.Windows.Forms.MessageBox]::Show(
             "Executar no AD?`n`nTipo: $($req.TipoSolicitacao)`nLogin: $login",
-            'Confirmar execução',
+            'Confirmar execucao',
             'YesNo',
             'Question'
         )
@@ -463,7 +487,7 @@ $btnSim.Add_Click({
     })
 
 try {
-    $adminLabel = if (Test-IsRunningAsAdministrator) { 'Sim (Administrador Windows)' } else { 'Nao — recomendado executar como Admin' }
+    $adminLabel = if (Test-IsRunningAsAdministrator) { 'Sim (Administrador Windows)' } else { 'Nao - recomendado executar como Admin' }
     Append-AprovadorLog -LogBox $txtLog -Line "Admin Windows: $adminLabel"
 
     $queueTest = Test-AccessRequestQueueConnection -QueueConfig $queueConfig
@@ -471,9 +495,10 @@ try {
         Show-ErrorMessage $queueTest.Message
         return
     }
-    Append-AprovadorLog -LogBox $txtLog -Line "Fila: $($queueConfig.PendentePath)"
+    Append-AprovadorLog -LogBox $txtLog -Line "Fila (Operacional): $($queueConfig.PendentePath)"
+    Append-AprovadorLog -LogBox $txtLog -Line "Historico CSV (Operacional): $($queueConfig.HistoricoCsvPath)"
     if (-not $queueTest.IsShared) {
-        Append-AprovadorLog -LogBox $txtLog -Line 'AVISO: fila LOCAL — pedidos de outras maquinas nao aparecem aqui.'
+        Append-AprovadorLog -LogBox $txtLog -Line 'AVISO: fila LOCAL - pedidos de outras maquinas nao aparecem aqui.'
         [System.Windows.Forms.MessageBox]::Show(
             $queueTest.Message,
             'Configure pasta compartilhada (G:)',
@@ -482,7 +507,7 @@ try {
         ) | Out-Null
     }
     else {
-        Append-AprovadorLog -LogBox $txtLog -Line 'Fila em rede/compartilhamento OK.'
+        Append-AprovadorLog -LogBox $txtLog -Line 'Fila em rede/compartilhamento OK (comunica com Operacional).'
     }
     & $refreshList
 }

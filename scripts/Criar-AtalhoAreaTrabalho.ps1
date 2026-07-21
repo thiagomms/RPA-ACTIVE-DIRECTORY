@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Cria atalho na Área de Trabalho para Solicitar ou Aprovar acesso (abre PowerShell azul + interface).
+    Cria atalho na Area de Trabalho para Solicitar ou Aprovar acesso (abre PowerShell azul + interface).
 
 .EXAMPLE
     .\Criar-AtalhoAreaTrabalho.ps1 -Modo Solicitar
@@ -71,4 +71,4 @@ switch ($Modo) {
 }
 
 Write-Host ''
-Write-Host 'Duplo clique no atalho abre o PowerShell (tela azul) e a interface gráfica.' -ForegroundColor Cyan
+Write-Host 'Duplo clique no atalho abre o PowerShell (tela azul) e a interface grafica.' -ForegroundColor Cyan

@@ -1,6 +1,6 @@
-﻿<#
+<#
 .SYNOPSIS
-    Formulário simples para RH solicitar criação/alteração de acesso (grava na pasta G:).
+    Formulario simples para RH solicitar criacao/alteracao de acesso (grava na pasta G:).
 
 .EXAMPLE
     .\Show-SolicitarAcesso.ps1
@@ -76,9 +76,12 @@ function Show-ErrorMessage {
 function Get-GrupoLabelsForSolicitacao {
     <#
     .SYNOPSIS
-        Retorna rótulos amigáveis de grupo (config Grupos-RH.psd1) para o combo do formulário.
+        Retorna rotulos amigaveis de grupo (config Grupos-OP.psd1) para o combo do formulario.
     #>
-    $gruposPath = Join-Path $ProjectRoot 'config\Grupos-RH.psd1'
+    $gruposPath = Join-Path $ProjectRoot 'config\Grupos-OP.psd1'
+    if (-not (Test-Path -LiteralPath $gruposPath)) {
+        $gruposPath = Join-Path $ProjectRoot 'config\Grupos-RH.psd1'
+    }
     if (Test-Path -LiteralPath $gruposPath) {
         $cfg = Import-PowerShellDataFile -Path $gruposPath
         if ($cfg.Grupos) {
@@ -91,11 +94,14 @@ function Get-GrupoLabelsForSolicitacao {
 function Resolve-GrupoAdFromLabel {
     <#
     .SYNOPSIS
-        Converte rótulo amigável do combo para nome do grupo no AD.
+        Converte rotulo amigavel do combo para nome do grupo no AD.
     #>
     param([string]$Label)
 
-    $gruposPath = Join-Path $ProjectRoot 'config\Grupos-RH.psd1'
+    $gruposPath = Join-Path $ProjectRoot 'config\Grupos-OP.psd1'
+    if (-not (Test-Path -LiteralPath $gruposPath)) {
+        $gruposPath = Join-Path $ProjectRoot 'config\Grupos-RH.psd1'
+    }
     if (Test-Path -LiteralPath $gruposPath) {
         $cfg = Import-PowerShellDataFile -Path $gruposPath
         if ($cfg.Grupos -and $cfg.Grupos.ContainsKey($Label)) {
@@ -145,7 +151,7 @@ function Get-SolicitarSenhaSugestao {
 function Update-SolicitarFieldVisibility {
     <#
     .SYNOPSIS
-        Exibe/oculta campos conforme o tipo de solicitação selecionado.
+        Exibe/oculta campos conforme o tipo de solicitacao selecionado.
     #>
     param(
         $Tipo,
@@ -256,7 +262,7 @@ $form.FormBorderStyle = 'FixedDialog'
 $form.MaximizeBox = $false
 
 $lblTipo = New-Object System.Windows.Forms.Label
-$lblTipo.Text = 'Tipo de solicitação:'
+$lblTipo.Text = 'Tipo de solicitacao:'
 $lblTipo.Location = New-Object System.Drawing.Point 15, 18
 $lblTipo.Size = New-Object System.Drawing.Size 140, 22
 $form.Controls.Add($lblTipo)
@@ -266,9 +272,9 @@ $cmbTipo.Location = New-Object System.Drawing.Point 160, 15
 $cmbTipo.Size = New-Object System.Drawing.Size 330, 24
 $cmbTipo.DropDownStyle = 'DropDownList'
 [void]$cmbTipo.Items.AddRange(@(
-        'Criar usuário',
+        'Criar usuario',
         'Trocar senha',
-        'Alterar permissão'
+        'Alterar permissao'
     ))
 $cmbTipo.SelectedIndex = 0
 $form.Controls.Add($cmbTipo)
@@ -317,7 +323,7 @@ $form.Controls.Add($btnUsarSugestaoSenha)
 $script:ultimaSenhaSugestao = $null
 
 $lblLogin = New-Object System.Windows.Forms.Label
-$lblLogin.Text = 'Login do usuário:'
+$lblLogin.Text = 'Login do usuario:'
 $lblLogin.Location = New-Object System.Drawing.Point 15, 58
 $lblLogin.Size = New-Object System.Drawing.Size 140, 22
 $lblLogin.Visible = $false
@@ -330,7 +336,7 @@ $txtLogin.Visible = $false
 $form.Controls.Add($txtLogin)
 
 $lblGrupo = New-Object System.Windows.Forms.Label
-$lblGrupo.Text = 'Permissão / grupo:'
+$lblGrupo.Text = 'Permissao / grupo:'
 $lblGrupo.Location = New-Object System.Drawing.Point 15, 204
 $lblGrupo.Size = New-Object System.Drawing.Size 140, 22
 $form.Controls.Add($lblGrupo)
@@ -345,7 +351,7 @@ if ($cmbGrupo.Items.Count -gt 0) { $cmbGrupo.SelectedIndex = 0 }
 $form.Controls.Add($cmbGrupo)
 
 $lblObs = New-Object System.Windows.Forms.Label
-$lblObs.Text = 'Observações:'
+$lblObs.Text = 'Observacoes:'
 $lblObs.Location = New-Object System.Drawing.Point 15, 244
 $lblObs.Size = New-Object System.Drawing.Size 140, 22
 $form.Controls.Add($lblObs)
@@ -381,7 +387,7 @@ $lblPasta.Text = "Fila: $($queueConfig.PendentePath)"
 $form.Controls.Add($lblPasta)
 
 $btnEnviar = New-Object System.Windows.Forms.Button
-$btnEnviar.Text = 'Enviar solicitação'
+$btnEnviar.Text = 'Enviar solicitacao'
 $btnEnviar.Location = New-Object System.Drawing.Point 15, 455
 $btnEnviar.Size = New-Object System.Drawing.Size 160, 36
 $form.Controls.Add($btnEnviar)
@@ -461,7 +467,7 @@ $verificarNomeAd = {
     }
     catch {
         $lblDuplicata.ForeColor = [System.Drawing.Color]::DarkOrange
-        $lblDuplicata.Text = "Não foi possível consultar o AD: $($_.Exception.Message)"
+        $lblDuplicata.Text = "Nao foi possivel consultar o AD: $($_.Exception.Message)"
     }
 }
 
@@ -485,27 +491,27 @@ $btnEnviar.Add_Click({
                 if ($cmbGrupo.SelectedItem) {
                     $grupoAd = Resolve-GrupoAdFromLabel -Label ([string]$cmbGrupo.SelectedItem)
                 }
-                if ([string]::IsNullOrWhiteSpace($grupoAd)) { throw 'Selecione a permissão / grupo.' }
+                if ([string]::IsNullOrWhiteSpace($grupoAd)) { throw 'Selecione a permissao / grupo.' }
 
                 if (-not $script:ultimoAvisoDuplicata) {
                     & $verificarNomeAd
                 }
             }
             elseif ($tipo -match 'Trocar') {
-                if ([string]::IsNullOrWhiteSpace($login)) { throw 'Informe o login do usuário.' }
+                if ([string]::IsNullOrWhiteSpace($login)) { throw 'Informe o login do usuario.' }
             }
             else {
-                if ([string]::IsNullOrWhiteSpace($login)) { throw 'Informe o login do usuário.' }
+                if ([string]::IsNullOrWhiteSpace($login)) { throw 'Informe o login do usuario.' }
                 if ($cmbGrupo.SelectedItem) {
                     $grupoAd = Resolve-GrupoAdFromLabel -Label ([string]$cmbGrupo.SelectedItem)
                 }
-                if ([string]::IsNullOrWhiteSpace($grupoAd)) { throw 'Selecione a permissão / grupo.' }
+                if ([string]::IsNullOrWhiteSpace($grupoAd)) { throw 'Selecione a permissao / grupo.' }
             }
 
             if ($script:ultimoAvisoDuplicata -and $tipo -match 'Criar') {
                 $confirm = [System.Windows.Forms.MessageBox]::Show(
-                    "$($script:ultimoAvisoDuplicata)`n`nDeseja enviar a solicitação de CRIAÇÃO mesmo assim?",
-                    'Nome já existe no AD',
+                    "$($script:ultimoAvisoDuplicata)`n`nDeseja enviar a solicitacao de CRIACAO mesmo assim?",
+                    'Nome ja existe no AD',
                     'YesNo',
                     'Warning'
                 )
@@ -524,7 +530,7 @@ $btnEnviar.Add_Click({
 
             $saved = Save-AccessRequestToQueue -QueueConfig $queueConfig -Request $request
             $logLine = Write-AccessRequestQueueLog -QueueConfig $queueConfig -Level 'INFO' `
-                -RequestId $request.Id -Message "Solicitação enviada por $env:USERNAME ($tipo)"
+                -RequestId $request.Id -Message "Solicitacao enviada por $env:USERNAME ($tipo)"
 
             Show-SolicitarResultadoEnviado -Tipo $tipo -Nome $nome -Login $login -Senha $senhaDesejada `
                 -GrupoAd $grupoAd -RequestId $request.Id -SavedPath $saved `
@@ -568,7 +574,7 @@ try {
     if (-not $queueTest.IsShared) {
         [System.Windows.Forms.MessageBox]::Show(
             $queueTest.Message,
-            'Fila local — outras maquinas nao veem',
+            'Fila local - outras maquinas nao veem',
             'OK',
             'Warning'
         ) | Out-Null

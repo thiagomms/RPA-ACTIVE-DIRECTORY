@@ -1,65 +1,136 @@
 # Arquitetura — Portal de Acessos ARGUS / AD
 
-Conforme `Resumo_Conversa_Forms_AD_ARGUS.txt`.
+
 
 ## Fluxo final
 
+
+
 ```text
-Milvus (chamado RH)
-    ↓ API REST (token)
-Watch-MilvusTickets.ps1 / Portal TI
-    ↓ Aprovação (Aprovar | Editar | Rejeitar)
-PowerShell + New-ADUsersFromCsv.ps1
+
+RH na sessao Windows normal (ex.: PC do Guilherme)
+
+    ↓ Portal abre tela esmaecida e autentica no AD (senha em PortalAdmin.psd1)
+
+    ↓ Criar / senha / permissao / editar / excluir
+
+Active Directory (conta de dominio delegada, ex.: thiagosantosadm)
+
     ↓
-Active Directory
-    ↓
-Retorno ao chamado Milvus + auditoria
+
+Auditoria em G:\BRASILIA\SUPORTE\RPA-AD\logs\
+
+    (auditoria-*.jsonl + portal-sessao-*.log)
+
 ```
+
+
+
+O RH **nao digita** senha de administrador. A conta AD fica em `config\PortalAdmin.psd1` (nao versionar no Git).
+
+
 
 ## Como iniciar
 
+
+
 ```powershell
-cd "C:\Users\thiago.mendes\Desktop\RPA-ACTIVE-DIRECTORY\scripts"
 
-# Portal gráfico TI (criar / senha / permissão / Milvus)
-.\Show-AccessManagementPortal.ps1
+cd "G:\BRASILIA\SUPORTE\RPA-AD\scripts"
 
-# Monitor Milvus (popup de aprovação por chamado)
-$env:MILVUS_TOKEN = 'seu_token'
-.\Watch-MilvusTickets.ps1 -Once
+
+
+# Ou duplo clique em Portal-Acessos-Admin.bat
+
+.\Start-AccessPortal-AsAdmin.ps1
+
 ```
+
+
+
+### Configurar credenciais (uma vez por ambiente)
+
+
+
+```powershell
+
+copy config\PortalAdmin.psd1.example config\PortalAdmin.psd1
+
+# Edite PortalAdmin.psd1 com SamAccountName e Password da conta AD
+
+```
+
+
 
 ## Funcionalidades implementadas
 
+
+
 | Requisito | Onde |
+
 |-----------|------|
-| Criar usuário | Portal + Milvus + `New-ADUsersFromCsv.ps1` |
+
+| Autenticacao AD sem UAC local | `PortalAuth.ps1` + `PortalAdmin.psd1` |
+
+| Criar usuario | Portal + `New-ADUsersFromCsv.ps1` |
+
 | Trocar senha | Portal → `Set-ADUserAccountPassword` |
-| Atualizar permissão (Membro de) | Portal → add/remove grupo SG.ARGUS* |
-| Login sem números (fallback) | `ADUserHelper.ps1` |
-| Verificar login no AD | Botão "Verificar no AD" no popup |
-| Senha sugerida GM@2026 | `Settings.psd1` + botão "Sugerir senha" |
+
+| Atualizar permissao (Membro de) | Portal → add/remove grupo SG.ARGUS* |
+
+| Login sem numeros (fallback) | `ADUserHelper.ps1` |
+
+| Verificar login no AD | Botao "Verificar no AD" |
+
+| Senha sugerida | `Settings.psd1` + botao "Sugerir senha" |
+
 | Grupos SG.ARGUS* | `Get-ADArgusSecurityGroups` |
-| Aprovação TI com edição | `Show-MilvusTicketApprovalDialog.ps1` |
-| Auditoria | `logs\auditoria-YYYYMMDD.jsonl` |
-| Retorno Milvus | `Add-MilvusTicketReply` |
+
+| Auditoria compartilhada | `auditoria-YYYYMMDD.jsonl` (Maquina, UsuarioWindows, ContaAd) |
+
+| Log de sessao do portal | `portal-sessao-YYYYMMDD.log` |
+
+
 
 ## Regras de login
 
+
+
 Para **Guilherme Batista Martins**:
 
+
+
 1. `guilherme.martins`
+
 2. `guilherme.batista`
+
 3. `guilherme.batista.martins`
 
-Nunca usa sufixo numérico.
+
+
+Nunca usa sufixo numerico.
+
+
 
 ## Arquivos principais
 
-| Arquivo | Função |
+
+
+| Arquivo | Funcao |
+
 |---------|--------|
-| `Show-AccessManagementPortal.ps1` | Interface TI |
-| `ADUserHelper.ps1` | AD: login, senha, grupos |
-| `Watch-MilvusTickets.ps1` | Monitor Milvus |
-| `Write-AccessAuditLog.ps1` | Auditoria |
-| `MilvusApiClient.ps1` | API REST Milvus |
+
+| `Portal-Acessos-Admin.bat` | Atalho para abrir o portal |
+
+| `Start-AccessPortal-AsAdmin.ps1` | Inicializa portal + logs em G: |
+
+| `PortalAuth.ps1` | Tela esmaecida + autenticacao AD |
+
+| `config\PortalAdmin.psd1` | Conta/senha de dominio (local, nao commitar) |
+
+| `Show-AccessManagementPortal.ps1` | Interface do portal |
+
+| `ADUserHelper.ps1` | AD: login, senha, grupos (com -Credential) |
+
+| `Write-AccessAuditLog.ps1` | Auditoria (pasta compartilhada) |
+
